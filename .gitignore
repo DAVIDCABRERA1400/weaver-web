@@ -13,3 +13,6 @@ DESIGN.md
 .DS_Store
 Thumbs.db
 *.log
+
+# Local Remotion Instagram Reel workspace (rendered MP4 & preview stay local)
+remotion-hilo/
