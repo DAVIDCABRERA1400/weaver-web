@@ -22,6 +22,9 @@
   --radio: 6px;
   --font-display: "Sora", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 *, *::before, *::after {
@@ -31,6 +34,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body.hilo-page {
@@ -55,10 +59,12 @@ h1, h2, h3, p, ul, ol {
 
 a {
   color: inherit;
+  touch-action: manipulation;
 }
 
 button, input {
   font: inherit;
+  touch-action: manipulation;
 }
 
 .num {
@@ -171,7 +177,13 @@ button, input {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -180,20 +192,10 @@ button, input {
   color: #FFFFFF;
 }
 
-.btn-primary:hover {
-  background-color: var(--indigo-hover);
-  border-color: var(--indigo-hover);
-}
-
 .btn-secondary {
   background-color: var(--superficie);
   border-color: var(--linea-fuerte);
   color: var(--grafito);
-}
-
-.btn-secondary:hover {
-  background-color: var(--niebla);
-  border-color: var(--grafito);
 }
 
 .btn-inverse {
@@ -202,19 +204,31 @@ button, input {
   color: var(--grafito);
 }
 
-.btn-inverse:hover {
-  background-color: var(--niebla);
-}
-
 .btn-dark-outline {
   background-color: transparent;
   border-color: var(--linea-oscura);
   color: #FFFFFF;
 }
 
-.btn-dark-outline:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: #FFFFFF;
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--indigo-hover);
+    border-color: var(--indigo-hover);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--niebla);
+    border-color: var(--grafito);
+  }
+
+  .btn-inverse:hover {
+    background-color: var(--niebla);
+  }
+
+  .btn-dark-outline:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: #FFFFFF;
+  }
 }
 
 .btn-full {
@@ -276,8 +290,10 @@ button, input {
   }
 }
 
-.brand-weaver:hover {
-  color: var(--indigo);
+@media (hover: hover) and (pointer: fine) {
+  .brand-weaver:hover {
+    color: var(--indigo);
+  }
 }
 
 .masthead-actions {
@@ -298,8 +314,10 @@ button, input {
   white-space: nowrap;
 }
 
-.masthead-phone:hover {
-  color: var(--indigo);
+@media (hover: hover) and (pointer: fine) {
+  .masthead-phone:hover {
+    color: var(--indigo);
+  }
 }
 
 .masthead .btn-primary {
@@ -390,9 +408,11 @@ button, input {
   text-decoration: none;
 }
 
-.hero-footer-note a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .hero-footer-note a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @media (min-width: 980px) {
@@ -442,12 +462,24 @@ button, input {
 }
 
 .lens-tabs {
+  position: relative;
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
   border-bottom: 1px solid var(--linea);
   gap: 14px;
   scrollbar-width: none;
+}
+
+.lens-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: var(--indigo);
+  pointer-events: none;
+  transition: transform 240ms var(--ease-out), width 240ms var(--ease-out);
 }
 
 @media (min-width: 480px) {
@@ -462,6 +494,7 @@ button, input {
 
 .lens-tab {
   position: relative;
+  min-height: 44px;
   padding: 10px 0 12px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -471,21 +504,36 @@ button, input {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 140ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
-.lens-tab:hover {
-  color: var(--grafito);
+.lens-tab:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lens-tab:hover {
+    color: var(--grafito);
+  }
 }
 
 .lens-tab[aria-selected="true"] {
   color: var(--grafito);
-  border-bottom-color: var(--indigo);
 }
 
 .lens-body {
   display: grid;
   gap: 16px;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), filter 180ms var(--ease-out);
+}
+
+.lens-body.is-switching {
+  opacity: 0.72;
+  transform: translateY(4px);
+  filter: blur(2px);
+  transition: none;
 }
 
 .lens-quote {
@@ -549,8 +597,10 @@ button, input {
   align-self: flex-start;
 }
 
-.concierge-phone:hover {
-  color: var(--indigo);
+@media (hover: hover) and (pointer: fine) {
+  .concierge-phone:hover {
+    color: var(--indigo);
+  }
 }
 
 .concierge-owner {
@@ -675,6 +725,13 @@ button, input {
 
 .ledger-entry {
   border-bottom: 1px solid var(--linea);
+  transition: background-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger-entry:hover {
+    background-color: rgba(245, 246, 250, 0.55);
+  }
 }
 
 .ledger-entry:last-child {
@@ -883,11 +940,83 @@ button, input {
   color: var(--grafito);
 }
 
+.estimator-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+
+.estimator-track-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--indigo);
+  transform-origin: left center;
+  transform: scaleX(0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .estimator-slider {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  height: 8px;
-  accent-color: var(--indigo);
+  height: 6px;
+  margin: 0;
+  border-radius: 999px;
+  background-color: var(--niebla);
+  border: 1px solid var(--linea);
+  -webkit-appearance: none;
+  appearance: none;
   cursor: pointer;
+}
+
+.estimator-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+}
+
+.estimator-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background-color: var(--superficie);
+  border: 2.5px solid var(--indigo);
+  cursor: grab;
+  transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.estimator-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+  background-color: var(--indigo);
+  cursor: grabbing;
+}
+
+.estimator-slider::-moz-range-track {
+  height: 6px;
+  background: transparent;
+}
+
+.estimator-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--superficie);
+  border: 2.5px solid var(--indigo);
+  cursor: grab;
+  transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.estimator-slider:active::-moz-range-thumb {
+  transform: scale(1.14);
+  background-color: var(--indigo);
+  cursor: grabbing;
 }
 
 .estimator-scale {
@@ -903,6 +1032,7 @@ button, input {
   background-color: var(--algodon);
   border-left: 3px solid var(--remate);
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   color: var(--grafito);
 }
 
@@ -924,8 +1054,10 @@ button, input {
   text-decoration: none;
 }
 
-.estimator-direct a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .estimator-direct a:hover {
+    text-decoration: underline;
+  }
 }
 
 /* ---------- Acto IV: Cierre Privado y Colofón en Grafito ---------- */
@@ -987,9 +1119,11 @@ button, input {
   text-decoration: none;
 }
 
-.closing-phone:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) and (pointer: fine) {
+  .closing-phone:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .closing-actions {
@@ -1026,9 +1160,11 @@ button, input {
   text-decoration: none;
 }
 
-.colophon-links a:hover {
-  color: #FFFFFF;
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .colophon-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
 }
 
 .colophon-note {
@@ -1046,12 +1182,93 @@ button, input {
   }
 }
 
+/* ---------- Coreografía de entrada y revelación al desplazar (Emil Kowalski) ---------- */
+
+@keyframes hiloEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.js-anim .hero-subject {
+  animation: hiloEnter 360ms var(--ease-out) both;
+}
+
+.js-anim .hero-title {
+  animation: hiloEnter 380ms var(--ease-out) 55ms both;
+}
+
+.js-anim .hero-prose {
+  animation: hiloEnter 380ms var(--ease-out) 105ms both;
+}
+
+.js-anim .hero-footer-note {
+  animation: hiloEnter 360ms var(--ease-out) 145ms both;
+}
+
+.js-anim .console-chamber {
+  animation: hiloEnter 400ms var(--ease-out) 85ms both;
+}
+
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out), background-color 180ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+}
+
+.js-anim [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .btn, .lens-tab {
+  .btn,
+  .lens-tab {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn:active,
+  .lens-tab:active,
+  .estimator-slider:active::-webkit-slider-thumb,
+  .estimator-slider:active::-moz-range-thumb {
+    transform: none;
+  }
+
+  .lens-tab-indicator {
+    transition: none;
+  }
+
+  .lens-body {
+    transition: opacity 150ms ease;
+  }
+
+  .lens-body.is-switching {
+    transform: none;
+    filter: none;
+    opacity: 0.85;
+  }
+
+  .js-anim .hero-subject,
+  .js-anim .hero-title,
+  .js-anim .hero-prose,
+  .js-anim .hero-footer-note,
+  .js-anim .console-chamber {
+    animation: none;
+  }
+
+  .js-anim [data-reveal] {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 }

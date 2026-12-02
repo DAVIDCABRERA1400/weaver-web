@@ -2,7 +2,8 @@
 <html lang="es-GT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F6FA">
   <title>Weaver — Tejemos software para negocios reales</title>
   <meta name="description" content="Desarrollamos productos SaaS para nichos en Guatemala con inteligencia de negocios integrada, mantenimiento mensual y control en tiempo real en el teléfono del dueño.">
   <meta property="og:type" content="website">
@@ -17,6 +18,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="icon" type="image/svg+xml" href="assets/weaver/weaver-favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js-anim");</script>
 </head>
 <body class="weaver-page">
   <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido</a>
@@ -91,7 +93,7 @@
     <!-- 2. BENTO GRID DEL ECOSISTEMA -->
     <section id="ecosistema" class="bento-section">
       <div class="wrap">
-        <div class="bento-head">
+        <div class="bento-head" data-reveal>
           <div>
             <span class="bento-kicker">Ecosistema Weaver</span>
             <h2 class="bento-title">Un producto en marcha, un mismo oficio.</h2>
@@ -100,7 +102,7 @@
 
         <div class="bento-grid">
           <!-- Bloque principal grande: Preview visual real de Hilo -->
-          <article class="bento-card bento-hilo" aria-label="Hilo, software para residencias y alquileres">
+          <article class="bento-card bento-hilo" data-reveal aria-label="Hilo, software para residencias y alquileres">
             <div class="bento-hilo-top">
               <img src="assets/hilo/hilo-horizontal-color.svg" alt="Hilo, por Weaver" width="142" height="32">
               <span class="bento-hilo-tag">Disponible hoy · Guatemala</span>
@@ -141,7 +143,7 @@
           </article>
 
           <!-- Bloque secundario en Grafito con trama al 12% -->
-          <article id="manifiesto" class="bento-card bento-manifesto" aria-label="Manifiesto de Weaver">
+          <article id="manifiesto" class="bento-card bento-manifesto" data-reveal style="--reveal-delay: 55ms;" aria-label="Manifiesto de Weaver">
             <div class="manifesto-head">
               <img src="assets/weaver/weaver-simbolo-negativo-grafito.svg" alt="Símbolo de Weaver" width="44" height="44">
               <span class="manifesto-pill">Acompañamiento real</span>
@@ -163,7 +165,7 @@
           </article>
 
           <!-- Bloque de Inteligencia de Negocios en la palma de la mano -->
-          <article class="bento-card bento-bi" aria-label="Inteligencia de negocios en tu celular">
+          <article class="bento-card bento-bi" data-reveal style="--reveal-delay: 105ms;" aria-label="Inteligencia de negocios en tu celular">
             <div>
               <span class="bi-kicker">Inteligencia de negocios</span>
               <h3 class="bi-title">Toda la vuelta de tu operación en el celular del dueño.</h3>
@@ -185,7 +187,7 @@
           </article>
 
           <!-- Bloque pequeño: Próximo producto en desarrollo -->
-          <article class="bento-card bento-next" aria-label="Próximo producto de nicho en desarrollo">
+          <article class="bento-card bento-next" data-reveal style="--reveal-delay: 60ms;" aria-label="Próximo producto de nicho en desarrollo">
             <div class="bento-next-left">
               <div class="bento-next-plus" aria-hidden="true">+</div>
               <div>
@@ -212,7 +214,7 @@
 
     <!-- 3. CIERRE EN GRAFITO -->
     <section class="weaver-closing">
-      <div class="wrap weaver-closing-inner">
+      <div class="wrap weaver-closing-inner" data-reveal>
         <div>
           <h2 class="weaver-closing-title">Si manejas rentas o habitaciones hoy, empieza por probar Hilo.</h2>
           <p class="weaver-closing-sub">
@@ -253,5 +255,29 @@
       <p class="weaver-footer-meta">Weaver · Software e inteligencia de negocios · Ciudad de Guatemala.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var targets = document.querySelectorAll("[data-reveal], .hilo-preview-shot");
+      if (!targets.length) return;
+
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach(function (el) { el.classList.add("is-visible"); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 </body>
 </html>

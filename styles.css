@@ -31,6 +31,9 @@
 
   --font-display: "Sora", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 *, *::before, *::after {
@@ -40,6 +43,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body.weaver-page {
@@ -64,6 +68,7 @@ h1, h2, h3, p, ul, ol {
 
 a {
   color: inherit;
+  touch-action: manipulation;
 }
 
 .num {
@@ -139,7 +144,14 @@ a {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -148,20 +160,10 @@ a {
   color: #FFFFFF;
 }
 
-.btn-primary:hover {
-  background-color: var(--indigo-hover);
-  border-color: var(--indigo-hover);
-}
-
 .btn-secondary {
   background-color: var(--superficie);
   border-color: var(--borde-fuerte);
   color: var(--grafito);
-}
-
-.btn-secondary:hover {
-  background-color: var(--niebla);
-  border-color: var(--grafito);
 }
 
 .btn-inverse {
@@ -170,8 +172,20 @@ a {
   color: var(--grafito);
 }
 
-.btn-inverse:hover {
-  background-color: var(--niebla);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--indigo-hover);
+    border-color: var(--indigo-hover);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--niebla);
+    border-color: var(--grafito);
+  }
+
+  .btn-inverse:hover {
+    background-color: var(--niebla);
+  }
 }
 
 /* ---------- Navbar sólida sobre Niebla ---------- */
@@ -214,10 +228,13 @@ a {
   color: var(--gris-apoyo);
   text-decoration: none;
   white-space: nowrap;
+  transition: color 160ms var(--ease-out);
 }
 
-.weaver-nav-links a:hover {
-  color: var(--grafito);
+@media (hover: hover) and (pointer: fine) {
+  .weaver-nav-links a:hover {
+    color: var(--grafito);
+  }
 }
 
 .weaver-nav .btn-primary {
@@ -443,6 +460,13 @@ a {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  transition: border-color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:not(.bento-manifesto):hover {
+    border-color: var(--borde-fuerte);
+  }
 }
 
 @media (min-width: 640px) {
@@ -533,6 +557,13 @@ a {
 .hilo-preview-shot img {
   width: 100%;
   height: auto;
+  transition: transform 320ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-hilo:hover .hilo-preview-shot img {
+    transform: scale(1.015);
+  }
 }
 
 .bento-hilo-foot {
@@ -815,11 +846,14 @@ a {
 
 .weaver-footer-links a {
   text-decoration: none;
+  transition: color 160ms var(--ease-out);
 }
 
-.weaver-footer-links a:hover {
-  color: #FFFFFF;
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .weaver-footer-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
 }
 
 .weaver-footer-meta {
@@ -842,12 +876,90 @@ a {
   }
 }
 
+/* ---------- Coreografía de entrada y revelación al desplazar (Emil Kowalski) ---------- */
+
+@keyframes weaverEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.js-anim .weaver-h1 {
+  animation: weaverEnter 380ms var(--ease-out) both;
+}
+
+.js-anim .weaver-hero-lead {
+  animation: weaverEnter 380ms var(--ease-out) 55ms both;
+}
+
+.js-anim .weaver-hero-actions {
+  animation: weaverEnter 380ms var(--ease-out) 105ms both;
+}
+
+.js-anim .weaver-separator {
+  animation: weaverEnter 360ms var(--ease-out) 150ms both;
+}
+
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out), border-color 200ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+}
+
+.js-anim [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-anim .hilo-preview-shot img {
+  clip-path: inset(0 0 18% 0);
+  opacity: 0.35;
+  transform: scale(1.02);
+  transition: clip-path 560ms var(--ease-out), opacity 420ms var(--ease-out), transform 560ms var(--ease-out);
+}
+
+.js-anim .hilo-preview-shot.is-visible img {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .btn {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+
+  .js-anim .weaver-h1,
+  .js-anim .weaver-hero-lead,
+  .js-anim .weaver-hero-actions,
+  .js-anim .weaver-separator {
+    animation: none;
+  }
+
+  .js-anim [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .js-anim .hilo-preview-shot img {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 }

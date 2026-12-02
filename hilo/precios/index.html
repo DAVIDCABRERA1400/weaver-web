@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F6FA">
+  <title>Precios de Hilo, por Weaver — Tarifa clara por habitación en Guatemala</title>
+  <meta name="description" content="Precios simples y transparentes para administrar habitaciones, pensiones estudiantiles y colivings en Guatemala. Desde Q20.00 a Q30.00 por habitación con 30 días de prueba gratuita.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://somosweaver.com/hilo/precios/">
+  <meta property="og:title" content="Precios de Hilo — Tarifa clara por habitación">
+  <meta property="og:description" content="Empieza con 30 días de prueba gratuita con tus habitaciones reales cargadas. Sin usuarios extra ni contratos forzosos.">
+  <meta property="og:image" content="https://somosweaver.com/assets/hilo/og-hilo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="icon" type="image/svg+xml" href="../../assets/hilo/hilo-favicon.svg">
+  <link rel="stylesheet" href="precios.css">
+  <script>document.documentElement.classList.add("js-anim");</script>
+</head>
+<body class="pricing-page">
+  <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido</a>
+
+  <!-- Masthead arquitectónico -->
+  <header class="masthead">
+    <div class="frame pad-x masthead-inner">
+      <div class="brand-lockup">
+        <a href="../" class="brand-home" aria-label="Volver a Hilo">
+          <img src="../../assets/hilo/hilo-simbolo-color.svg" alt="" width="28" height="28">
+          <img src="../../assets/hilo/hilo-wordmark-color.svg" alt="Hilo" width="48" height="28">
+        </a>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <a href="../../" class="brand-weaver">por Weaver</a>
+      </div>
+
+      <div class="masthead-actions">
+        <a href="../" class="masthead-back">Ver producto</a>
+        <a href="tel:+50243182227" class="masthead-phone num">+502 4318-2227</a>
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20los%20precios%20de%20Hilo%20y%20quiero%20activar%20mi%20mes%20de%20prueba%20gratuito."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Probar 30 días gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <!-- 1. HERO + BILLING TOGGLE (MENSUAL / ANUAL) -->
+    <section class="band pricing-hero-band">
+      <div class="frame pad-x pricing-hero">
+        <p class="hero-kicker">Precios simples y transparentes · Guatemala</p>
+        <h1 class="hero-title">Un precio claro por habitación, sin cobrar extra por tu equipo.</h1>
+        <p class="hero-sub">
+          Elige el tramo que se ajusta al tamaño de tu residencia o edificio. Todos los planes arrancan con <strong>30 días de prueba gratuita</strong> y tus habitaciones reales cargadas por nuestro equipo.
+        </p>
+
+        <div class="billing-control" aria-label="Frecuencia de facturación">
+          <div class="billing-switch" role="radiogroup" aria-label="Elegir pago mensual o anual">
+            <span id="billing-indicator" class="billing-indicator" aria-hidden="true"></span>
+            <button type="button" id="bill-monthly" class="billing-btn" role="radio" aria-checked="true" data-cycle="monthly">
+              Pago mensual
+            </button>
+            <button type="button" id="bill-annual" class="billing-btn" role="radio" aria-checked="false" data-cycle="annual">
+              Pago anual
+              <span class="billing-badge">2 meses gratis</span>
+            </button>
+          </div>
+          <p id="billing-note" class="billing-note">
+            Facturación mes a mes en quetzales. Sin contratos forzosos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TARJETAS DE PRECIOS (3 NIVELES) -->
+    <section class="band band--surface" aria-label="Planes por volumen de habitaciones">
+      <div class="frame tiers-grid">
+        <!-- Nivel 1: Inicial -->
+        <article class="pad-x tier-card" data-reveal>
+          <div class="tier-head">
+            <span class="tier-kicker">1 a 15 habitaciones</span>
+            <h2 class="tier-name">Inicial</h2>
+            <p class="tier-tagline">Ideal para casas de habitaciones y pensiones estudiantiles que quieren salir de Excel y WhatsApp.</p>
+          </div>
+
+          <div class="tier-price-block">
+            <div class="tier-price-row">
+              <strong class="tier-price num" data-monthly="Q30.00" data-annual="Q25.00">Q30.00</strong>
+              <span class="tier-unit">/ hab. al mes</span>
+            </div>
+            <p class="tier-billing-sub" data-monthly="Ejemplo: 10 habitaciones = Q300.00/mes" data-annual="Pagando anual ahorras 2 meses (Q3,000.00/año para 10 hab.)">
+              Ejemplo: 10 habitaciones = Q300.00/mes
+            </p>
+          </div>
+
+          <a
+            class="btn btn-secondary btn-full tier-cta"
+            data-plan="Inicial"
+            href="https://wa.me/50243182227?text=Hola%20David%2C%20me%20interesa%20el%20plan%20Inicial%20de%20Hilo%20(1%20a%2015%20habitaciones)%20y%20quiero%20el%20mes%20de%20prueba%20gratuito."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Empezar mes de prueba
+          </a>
+
+          <ul class="tier-features">
+            <li>Enlace privado para cada inquilino (DPI y PIN)</li>
+            <li>Carga de fotos de boletas y transferencias</li>
+            <li>Validación en un clic y recibo oficial en PDF</li>
+            <li>Cobros extra parametrizables (luz, agua, basura)</li>
+            <li>Bandeja de reportes de mantenimiento por cuarto</li>
+            <li>Carga inicial de tus habitaciones y soporte por WhatsApp</li>
+          </ul>
+
+          <p class="tier-limit">
+            <strong>Alcance del tramo:</strong> 1 sede activa y hasta 15 habitaciones.
+          </p>
+        </article>
+
+        <!-- Nivel 2: Operación (Recomendado) -->
+        <article class="pad-x tier-card tier-card--featured" data-reveal style="--reveal-delay: 55ms;">
+          <div class="tier-head">
+            <div class="tier-badge-row">
+              <span class="tier-kicker">16 a 40 habitaciones</span>
+              <span class="tier-popular">Más elegido</span>
+            </div>
+            <h2 class="tier-name">Operación</h2>
+            <p class="tier-tagline">Ideal para edificios de renta y colivings con administración, ventas y conserjería trabajando en paralelo.</p>
+          </div>
+
+          <div class="tier-price-block">
+            <div class="tier-price-row">
+              <strong class="tier-price num" data-monthly="Q25.00" data-annual="Q20.83">Q25.00</strong>
+              <span class="tier-unit">/ hab. adicional al mes</span>
+            </div>
+            <p class="tier-billing-sub" data-monthly="Tramo 1–15 a Q30.00 · Tramo 16–40 a Q25.00 (25 hab. = Q700.00/mes)" data-annual="2 meses gratis en pago anual (25 hab. = Q7,000.00/año · ahorras Q1,400.00)">
+              Tramo 1–15 a Q30.00 · Tramo 16–40 a Q25.00 (25 hab. = Q700.00/mes)
+            </p>
+          </div>
+
+          <a
+            class="btn btn-primary btn-full tier-cta"
+            data-plan="Operación"
+            href="https://wa.me/50243182227?text=Hola%20David%2C%20me%20interesa%20el%20plan%20Operaci%C3%B3n%20de%20Hilo%20(16%20a%2040%20habitaciones)%20y%20quiero%20probar%2030%20d%C3%ADas%20gratis."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Probar 30 días gratis
+          </a>
+
+          <p class="tier-inherits">Todo lo incluido en Inicial, más:</p>
+          <ul class="tier-features">
+            <li>Roles ilimitados sin costo (Dueño, Admin, Ventas, Conserjería)</li>
+            <li>Tablero de Business Intelligence en tiempo real en el celular</li>
+            <li>Alertas automáticas de contratos por vencer para ventas</li>
+            <li>Matriz anual de cobros, mora acumulada y ocupación real</li>
+            <li>Hasta 3 sedes o edificios bajo el mismo panel</li>
+            <li>Exportación mensual a Excel para tu contador</li>
+          </ul>
+        </article>
+
+        <!-- Nivel 3: Multi-sede / Enterprise -->
+        <article class="pad-x tier-card" data-reveal style="--reveal-delay: 110ms;">
+          <div class="tier-head">
+            <span class="tier-kicker">41+ habitaciones · Portafolios</span>
+            <h2 class="tier-name">Multi-sede</h2>
+            <p class="tier-tagline">Para residencias universitarias grandes e inmobiliarias con propiedades en varias zonas o departamentos.</p>
+          </div>
+
+          <div class="tier-price-block">
+            <div class="tier-price-row">
+              <strong class="tier-price num" data-monthly="Q20.00" data-annual="Q16.67">Q20.00</strong>
+              <span class="tier-unit">/ hab. desde la 41</span>
+            </div>
+            <p class="tier-billing-sub" data-monthly="Tarifa escalonada o propuesta a medida para más de 80 habitaciones" data-annual="Descuento anual de 2 meses gratis + condiciones a medida por volumen">
+              Tarifa escalonada o propuesta a medida para más de 80 habitaciones
+            </p>
+          </div>
+
+          <a
+            class="btn btn-secondary btn-full tier-cta"
+            data-plan="Multi-sede"
+            href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%20m%C3%A1s%20de%2040%20habitaciones%20y%20quiero%20cotizar%20el%20plan%20Multi-sede%20de%20Hilo."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hablar con David
+          </a>
+
+          <p class="tier-inherits">Todo lo incluido en Operación, más:</p>
+          <ul class="tier-features">
+            <li>Sedes y edificios ilimitados con consolidado financiero</li>
+            <li>Migración asistida completa desde Excel o sistemas previos</li>
+            <li>Capacitación en vivo para todo tu equipo operativo</li>
+            <li>Personalización de recibos PDF con logo y datos por razón social</li>
+            <li>Soporte prioritario el mismo día por WhatsApp y llamada</li>
+            <li>Respaldos dedicados y ajustes a medida del flujo</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. CALCULADORA INTERACTIVA POR HABITACIÓN -->
+    <section id="calculadora" class="band" aria-labelledby="calc-heading">
+      <div class="frame calc-grid">
+        <div class="pad-x calc-intro" data-reveal>
+          <span class="section-kicker">Calculadora exacta</span>
+          <h2 id="calc-heading" class="section-title">Calcula tu inversión exacta según tus habitaciones.</h2>
+          <p class="section-prose">
+            Nuestra tarifa es progresiva: nunca pagas de más al crecer. Las primeras 15 habitaciones se calculan a Q30.00, de la 16 a la 40 a Q25.00 y de la 41 en adelante a Q20.00.
+          </p>
+          <div class="calc-tier-pill-row">
+            <span class="calc-tier-chip">1–15 hab.: <strong class="num">Q30.00</strong></span>
+            <span class="calc-tier-chip">16–40 hab.: <strong class="num">Q25.00</strong></span>
+            <span class="calc-tier-chip">41+ hab.: <strong class="num">Q20.00</strong></span>
+          </div>
+        </div>
+
+        <div class="pad-x calc-panel" data-reveal style="--reveal-delay: 60ms;">
+          <div class="calc-readout">
+            <div>
+              <span class="calc-label">Tu propiedad</span>
+              <div class="calc-rooms">
+                <span id="calc-rooms-out" class="num">25</span>
+                <span class="calc-unit">habitaciones</span>
+              </div>
+            </div>
+            <div class="calc-total-col">
+              <span id="calc-cycle-label" class="calc-label">Costo estimado mensual</span>
+              <div id="calc-price-out" class="calc-price num" aria-live="polite">Q700.00 / mes</div>
+            </div>
+          </div>
+
+          <div class="estimator-slider-wrap">
+            <span id="calc-slider-fill" class="estimator-track-fill" aria-hidden="true"></span>
+            <input
+              id="calc-slider"
+              class="estimator-slider"
+              type="range"
+              min="1"
+              max="120"
+              value="25"
+              aria-label="Cantidad de habitaciones"
+            >
+          </div>
+
+          <div class="calc-scale num" aria-hidden="true">
+            <span>1</span>
+            <span>40</span>
+            <span>80</span>
+            <span>120 hab.</span>
+          </div>
+
+          <div id="calc-savings-out" class="calc-savings">
+            Plan recomendado: <strong>Operación</strong> · Ahorras <span class="remate-text num">Q50.00 al mes</span> por volumen.
+          </div>
+
+          <a
+            id="calc-wa-btn"
+            class="btn btn-primary btn-full"
+            href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%2025%20habitaciones%20y%20quiero%20activar%20mi%20prueba%20gratuita%20de%2030%20d%C3%ADas%20en%20Hilo."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Activar 30 días gratis para 25 habitaciones
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MATRIZ COMPARATIVA DE FUNCIONES -->
+    <section id="comparativa" class="band band--surface" aria-labelledby="matrix-heading">
+      <div class="frame pad-x matrix-section">
+        <div class="matrix-head" data-reveal>
+          <span class="section-kicker">Comparativa detallada</span>
+          <h2 id="matrix-heading" class="section-title">Todo lo que incluye cada nivel, sin letra pequeña.</h2>
+        </div>
+
+        <details class="matrix-group" open data-reveal>
+          <summary class="matrix-group-title">
+            <span>Cobros, boletas y recibos</span>
+            <span class="matrix-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Función</th>
+                  <th scope="col">Inicial</th>
+                  <th scope="col" class="col-featured">Operación</th>
+                  <th scope="col">Multi-sede</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Portal del inquilino sin descargar apps (DPI + PIN)</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                  <td class="cell-yes col-featured" aria-label="Incluido">✓</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                </tr>
+                <tr>
+                  <td>Carga de boletas con lupa para verificar número de autorización</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                  <td class="cell-yes col-featured" aria-label="Incluido">✓</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                </tr>
+                <tr>
+                  <td>Emisión automática de recibo PDF en un clic</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                  <td class="cell-yes col-featured" aria-label="Incluido">✓</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                </tr>
+                <tr>
+                  <td>Cobros extra parametrizables (luz, agua, basura, parqueo)</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                  <td class="cell-yes col-featured" aria-label="Incluido">✓</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                </tr>
+                <tr>
+                  <td>Recibos con logo y datos diferenciados por razón social</td>
+                  <td class="cell-no" aria-label="No incluido">—</td>
+                  <td class="cell-no col-featured" aria-label="No incluido">—</td>
+                  <td class="cell-yes" aria-label="Incluido">✓</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="matrix-group" open data-reveal style="--reveal-delay: 50ms;">
+          <summary class="matrix-group-title">
+            <span>Operación diaria, mantenimiento y equipo</span>
+            <span class="matrix-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Función</th>
+                  <th scope="col">Inicial</th>
+                  <th scope="col" class="col-featured">Operación</th>
+                  <th scope="col">Multi-sede</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tickets de mantenimiento con foto ligados a la habitación</td>
+                  <td class="cell-yes">✓</td>
+                  <td class="cell-yes col-featured">✓</td>
+                  <td class="cell-yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Usuarios administrativos y operativos incluidos sin costo extra</td>
+                  <td>Hasta 2</td>
+                  <td class="col-featured">Ilimitados</td>
+                  <td>Ilimitados</td>
+                </tr>
+                <tr>
+                  <td>Vista dedicada de disponibilidad y vencimientos para ventas</td>
+                  <td class="cell-no">—</td>
+                  <td class="cell-yes col-featured">✓</td>
+                  <td class="cell-yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Sedes o edificios simultáneos</td>
+                  <td>1 sede</td>
+                  <td class="col-featured">Hasta 3 sedes</td>
+                  <td>Ilimitadas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="matrix-group" open data-reveal style="--reveal-delay: 95ms;">
+          <summary class="matrix-group-title">
+            <span>Inteligencia de negocios (BI) y acompañamiento</span>
+            <span class="matrix-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Función</th>
+                  <th scope="col">Inicial</th>
+                  <th scope="col" class="col-featured">Operación</th>
+                  <th scope="col">Multi-sede</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Matriz anual de cobros y estado de mora por cuarto</td>
+                  <td class="cell-yes">✓</td>
+                  <td class="cell-yes col-featured">✓</td>
+                  <td class="cell-yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Tablero ejecutivo en vivo desde el teléfono del dueño</td>
+                  <td class="cell-no">—</td>
+                  <td class="cell-yes col-featured">✓</td>
+                  <td class="cell-yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Consolidado financiero multi-sede y exportación contable</td>
+                  <td class="cell-no">—</td>
+                  <td class="cell-yes col-featured">✓</td>
+                  <td class="cell-yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Carga inicial de datos reales y mantenimiento mensual</td>
+                  <td class="cell-yes">✓</td>
+                  <td class="cell-yes col-featured">✓</td>
+                  <td class="cell-yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Soporte directo por WhatsApp en toda Guatemala</td>
+                  <td>Horario laboral</td>
+                  <td class="col-featured">Mismo día</td>
+                  <td>Prioritario + SLA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. GARANTÍA SIN RIESGO -->
+    <section class="band guarantee-band" aria-label="Garantía de prueba sin riesgo">
+      <div class="frame pad-x guarantee-box" data-reveal>
+        <div>
+          <span class="guarantee-kicker">Cero riesgo al probar</span>
+          <h2 class="guarantee-title">30 días de prueba real con tus habitaciones. Si no te ahorra horas, no pagas un quetzal.</h2>
+          <p class="guarantee-prose">
+            No pedimos tarjeta de crédito para iniciar ni firmamos plazos forzosos. Cargamos tus habitaciones reales, pruebas el flujo completo con tu equipo e inquilinos, y si decides no seguir te entregamos todos tus registros en Excel sin preguntas.
+          </p>
+        </div>
+
+        <div class="guarantee-pillars">
+          <div class="guarantee-item">
+            <strong>Sin tarjeta para iniciar</strong>
+            <span>Activas tu mes de prueba tras una demo de 20 minutos.</span>
+          </div>
+          <div class="guarantee-item">
+            <strong>Cancela cuando quieras</strong>
+            <span>Sin penalizaciones, sin renovaciones escondidas.</span>
+          </div>
+          <div class="guarantee-item">
+            <strong>Tus datos siempre son tuyos</strong>
+            <span>Exporta historial de pagos e inquilinos cuando lo necesites.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ESCENARIOS DE RETORNO POR NIVEL -->
+    <section class="band band--surface" aria-labelledby="roi-heading">
+      <div class="frame pad-x roi-section">
+        <div class="roi-head" data-reveal>
+          <span class="section-kicker">Retorno operativo por tamaño de propiedad</span>
+          <h2 id="roi-heading" class="section-title">Un solo cuarto rentado una semana antes paga meses de Hilo.</h2>
+        </div>
+
+        <div class="roi-grid">
+          <article class="roi-card" data-reveal>
+            <span class="roi-tier">Plan Inicial · 12 habitaciones</span>
+            <h3 class="roi-metric num">Q360.00 / mes</h3>
+            <p class="roi-copy">
+              En una pensión estudiantil o casa de cuartos en Xela o Zona 12, dejar de cuadrar fotos borrosas en WhatsApp libera entre 4 y 6 horas cada inicio de mes y ordena recibos sin errores.
+            </p>
+            <p class="roi-foot">Inversión equivalente a menos del 3 % de una sola renta mensual.</p>
+          </article>
+
+          <article class="roi-card" data-reveal style="--reveal-delay: 55ms;">
+            <span class="roi-tier">Plan Operación · 28 habitaciones</span>
+            <h3 class="roi-metric num">Q775.00 / mes</h3>
+            <p class="roi-copy">
+              Cuando ya hay encargada de cobros, ventas y conserjería, detectar un cuarto vacío o una fuga ignorada a tiempo evita perder un mes completo de renta de Q1,800 a Q2,500.
+            </p>
+            <p class="roi-foot">Evitar una sola vacante al trimestre cubre todo el año del sistema.</p>
+          </article>
+
+          <article class="roi-card" data-reveal style="--reveal-delay: 110ms;">
+            <span class="roi-tier">Plan Multi-sede · 65 habitaciones</span>
+            <h3 class="roi-metric num">Q1,575.00 / mes</h3>
+            <p class="roi-copy">
+              En portafolios de 2 o más sedes (capital o interior), el propietario ve en un solo resumen qué sede cobra puntual, dónde sube la mora y qué contratos vencen el próximo mes.
+            </p>
+            <p class="roi-foot">Control ejecutivo en tiempo real sin esperar cortes manuales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECCIÓN ENTERPRISE / MULTI-SEDE -->
+    <section class="band band--dark enterprise-band" aria-labelledby="enterprise-heading">
+      <div class="frame pad-x enterprise-grid" data-reveal>
+        <div>
+          <span class="enterprise-kicker">Residencias grandes e inmobiliarias</span>
+          <h2 id="enterprise-heading" class="enterprise-title">¿Administras más de 50 habitaciones o varios edificios?</h2>
+          <p class="enterprise-prose">
+            Diseñamos la puesta en marcha junto a tu equipo administrativo: migramos tus contratos actuales, configuramos sedes y cobros especiales y acompañamos el arranque en todo el país.
+          </p>
+        </div>
+
+        <div class="enterprise-right">
+          <ul class="enterprise-list">
+            <li>Descuento progresivo automático desde la habitación 41 (Q20.00/hab.)</li>
+            <li>Consolidado financiero por edificio, ciudad o razón social</li>
+            <li>Capacitación remota o presencial para administración y ventas</li>
+            <li>Respaldos diarios cifrados y atención prioritaria directa</li>
+          </ul>
+          <a
+            class="btn btn-inverse"
+            href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%20un%20portafolio%20grande%20de%20habitaciones%20y%20quiero%20una%20propuesta%20Multi-sede%20de%20Hilo."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Solicitar propuesta Multi-sede
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PREGUNTAS FRECUENTES SOBRE PRECIOS -->
+    <section id="preguntas" class="band" aria-labelledby="faq-heading">
+      <div class="frame faq-grid">
+        <div class="pad-x faq-intro" data-reveal>
+          <span class="section-kicker">Preguntas frecuentes</span>
+          <h2 id="faq-heading" class="section-title">Respuestas directas antes de empezar.</h2>
+          <p class="section-prose">
+            Si tienes una duda específica sobre tu esquema de cobros o cantidad de cuartos, escríbenos directo por WhatsApp.
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal style="--reveal-delay: 55ms;">
+          <details class="faq-item" open>
+            <summary>¿Puedo subir o bajar la cantidad de habitaciones después?</summary>
+            <p>Sí. Si sumas cuartos nuevos o remodelas una planta, ajustamos el conteo en el siguiente ciclo mensual de forma transparente y automática según el tramo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué métodos de pago aceptan en Guatemala?</summary>
+            <p>Aceptamos transferencia bancaria o depósito en bancos locales de Guatemala (BI, Banrural, BAC, G&amp;T Continental) y emitimos tu factura contable cada mes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo funciona el mes de prueba gratuito?</summary>
+            <p>Agendamos 20 minutos, nos pasas tu lista actual de habitaciones y nosotros la cargamos por ti. Usas Hilo gratis durante 30 días reales; solo pagas si decides continuar al finalizar el mes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué pasa si decido cancelar más adelante?</summary>
+            <p>No hay contratos anuales forzosos en pago mensual ni penalizaciones por salida. Nos avisas antes del siguiente corte y te entregamos el respaldo completo de tus datos.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Ofrecen descuentos por pago anual o por volumen?</summary>
+            <p>Ambos. El descuento por volumen aplica automáticamente al pasar de 15 y 40 habitaciones (Q30.00 → Q25.00 → Q20.00), y al pagar anual recibes 2 meses gratis adicionales.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Los usuarios de mi equipo (recepción, ventas, conserjería) se cobran aparte?</summary>
+            <p>No. El cobro depende únicamente del número de habitaciones activas. El dueño, administración, ventas y mantenimiento entran con sus permisos sin costo por asiento.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SEÑALES DE CONFIANZA -->
+    <section class="band band--surface" aria-label="Respaldo técnico y operativo">
+      <div class="frame pad-x trust-bar" data-reveal>
+        <div class="trust-item">
+          <strong>Conexión cifrada HTTPS</strong>
+          <span>Accesos protegidos con DPI y PIN por inquilino.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Respaldos automáticos diarios</strong>
+          <span>Tus cobros, boletas y recibos seguros en la nube.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Soporte directo en Guatemala</strong>
+          <span>Atención real por WhatsApp en todo el país.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Mantenimiento mensual incluido</strong>
+          <span>Mejoras continuas sin cobros sorpresa.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA FINAL -->
+    <section class="band band--dark">
+      <div class="frame pad-x closing-chamber" data-reveal>
+        <h2 class="closing-title">Empieza hoy tu mes de prueba gratuito con tus habitaciones reales.</h2>
+        <div class="closing-split">
+          <div>
+            <span class="closing-phone-label">¿Dudas? Escríbeme directo — David Cabrera, Weaver</span>
+            <a href="tel:+50243182227" class="closing-phone num">+502 4318-2227</a>
+          </div>
+          <div class="closing-actions">
+            <a
+              class="btn btn-inverse"
+              href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20la%20p%C3%A1gina%20de%20precios%20de%20Hilo%20y%20quiero%20empezar%20mi%20mes%20de%20prueba%20gratuito."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Activar prueba por WhatsApp
+            </a>
+            <a href="../" class="btn btn-dark-outline">Ver cómo funciona Hilo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band--dark">
+    <div class="frame pad-x colophon-bar">
+      <a href="../" aria-label="Hilo, inicio">
+        <img src="../../assets/hilo/hilo-horizontal-negativo-grafito.svg" alt="Hilo, por Weaver" width="176" height="36">
+      </a>
+      <div class="colophon-links">
+        <a href="../../">somosweaver.com</a>
+        <a href="../">Hilo</a>
+        <a href="tel:+50243182227" class="num">+502 4318-2227</a>
+      </div>
+      <p class="colophon-note">Software desarrollado y acompañado en Guatemala por Weaver.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var cycle = "monthly";
+      var billButtons = document.querySelectorAll(".billing-btn");
+      var billIndicator = document.getElementById("billing-indicator");
+      var billNote = document.getElementById("billing-note");
+      var tierPrices = document.querySelectorAll(".tier-price");
+      var tierSubs = document.querySelectorAll(".tier-billing-sub");
+
+      var slider = document.getElementById("calc-slider");
+      var sliderFill = document.getElementById("calc-slider-fill");
+      var roomsOut = document.getElementById("calc-rooms-out");
+      var cycleLabel = document.getElementById("calc-cycle-label");
+      var priceOut = document.getElementById("calc-price-out");
+      var savingsOut = document.getElementById("calc-savings-out");
+      var waBtn = document.getElementById("calc-wa-btn");
+
+      var TIERS = [
+        { from: 1, max: 15, rate: 30 },
+        { from: 16, max: 40, rate: 25 },
+        { from: 41, max: Infinity, rate: 20 }
+      ];
+
+      function formatQ(amount) {
+        return "Q" + amount.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function positionBillingIndicator(btn, immediate) {
+        if (!billIndicator || !btn) return;
+        if (immediate) billIndicator.style.transition = "none";
+        billIndicator.style.width = btn.offsetWidth + "px";
+        billIndicator.style.transform = "translateX(" + btn.offsetLeft + "px)";
+        if (immediate) {
+          void billIndicator.offsetWidth;
+          billIndicator.style.transition = "";
+        }
+      }
+
+      function setBillingCycle(nextCycle, immediate) {
+        cycle = nextCycle;
+        var activeBtn = null;
+        billButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute("data-cycle") === cycle;
+          btn.setAttribute("aria-checked", String(isSelected));
+          if (isSelected) activeBtn = btn;
+        });
+
+        positionBillingIndicator(activeBtn, immediate);
+
+        billNote.textContent = cycle === "annual"
+          ? "Pagas 10 meses y recibes 12 meses completos (ahorro del 16.7 %)."
+          : "Facturación mes a mes en quetzales. Sin contratos forzosos.";
+
+        tierPrices.forEach(function (el) {
+          if (!immediate) el.classList.add("is-updating");
+          el.textContent = el.getAttribute("data-" + cycle);
+          if (!immediate) {
+            void el.offsetWidth;
+            requestAnimationFrame(function () { el.classList.remove("is-updating"); });
+          }
+        });
+
+        tierSubs.forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + cycle);
+        });
+
+        updateCalculator();
+      }
+
+      function updateCalculator() {
+        var rooms = parseInt(slider.value, 10);
+        var monthlyTotal = 0;
+
+        TIERS.forEach(function (t) {
+          var count = Math.max(0, Math.min(rooms, t.max) - t.from + 1);
+          if (count > 0) monthlyTotal += count * t.rate;
+        });
+
+        var pct = (rooms - 1) / (120 - 1);
+        if (sliderFill) {
+          sliderFill.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+        }
+
+        var planName = rooms <= 15 ? "Inicial" : (rooms <= 40 ? "Operación" : "Multi-sede");
+        var word = rooms === 1 ? " habitación" : " habitaciones";
+        var volumeSavings = rooms * 30 - monthlyTotal;
+
+        roomsOut.textContent = String(rooms);
+
+        if (cycle === "annual") {
+          var annualTotal = monthlyTotal * 10;
+          var effectiveMonthly = annualTotal / 12;
+          var annualSaved = monthlyTotal * 2;
+          cycleLabel.textContent = "Equivalente mensual (pago anual)";
+          priceOut.textContent = formatQ(effectiveMonthly) + " / mes";
+          savingsOut.innerHTML =
+            "Plan recomendado: <strong>" + planName + "</strong> · Pago anual de <strong class=\"num\">" +
+            formatQ(annualTotal) + "</strong> (ahorras <span class=\"remate-text num\">" +
+            formatQ(annualSaved) + " al año</span>).";
+          waBtn.href = "https://wa.me/50243182227?text=" + encodeURIComponent(
+            "Hola David, administro " + rooms + word + " y quiero probar 30 días gratis de Hilo en modalidad anual (" + formatQ(annualTotal) + "/año)."
+          );
+        } else {
+          cycleLabel.textContent = "Costo estimado mensual";
+          priceOut.textContent = formatQ(monthlyTotal) + " / mes";
+          if (volumeSavings > 0) {
+            savingsOut.innerHTML =
+              "Plan recomendado: <strong>" + planName + "</strong> · Ahorras <span class=\"remate-text num\">" +
+              formatQ(volumeSavings) + " al mes</span> por tarifa escalonada.";
+          } else {
+            savingsOut.innerHTML =
+              "Plan recomendado: <strong>" + planName + "</strong> · Al pasar de 15 habitaciones cada adicional baja a Q25.00.";
+          }
+          waBtn.href = "https://wa.me/50243182227?text=" + encodeURIComponent(
+            "Hola David, administro " + rooms + word + " y quiero activar mi prueba gratuita de 30 días en Hilo (" + formatQ(monthlyTotal) + "/mes)."
+          );
+        }
+
+        waBtn.textContent = "Activar 30 días gratis para " + rooms + word;
+      }
+
+      billButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setBillingCycle(btn.getAttribute("data-cycle"), false);
+        });
+      });
+
+      slider.addEventListener("input", updateCalculator);
+
+      setBillingCycle("monthly", true);
+      window.addEventListener("resize", function () {
+        var active = document.querySelector('.billing-btn[aria-checked="true"]');
+        positionBillingIndicator(active, true);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          var active = document.querySelector('.billing-btn[aria-checked="true"]');
+          positionBillingIndicator(active, true);
+        });
+      }
+
+      var revealTargets = document.querySelectorAll("[data-reveal]");
+      if (revealTargets.length) {
+        if (!("IntersectionObserver" in window)) {
+          revealTargets.forEach(function (el) { el.classList.add("is-visible"); });
+        } else {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+          revealTargets.forEach(function (el) { observer.observe(el); });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
