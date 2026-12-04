@@ -257,44 +257,44 @@
     <section id="condiciones" class="band">
       <div class="frame terms-grid">
         <div class="pad-x terms-chamber" data-reveal>
-          <h2 class="section-title">Implementación acompañada y tarifa clara por habitación.</h2>
+          <h2 class="section-title">Implementación acompañada y packs fijos sin sorpresas.</h2>
           <p class="section-prose">
-            No entregamos cuentas vacías ni software abandonado. Cargamos tus sedes, habitaciones y contratos vigentes, acompañamos a tu equipo en el arranque y damos mantenimiento continuo todos los meses.
+            No entregamos cuentas vacías ni software abandonado. Cargamos tus sedes, unidades y contratos vigentes, acompañamos a tu equipo en el arranque y damos mantenimiento continuo todos los meses.
           </p>
 
-          <div class="rate-sheet" role="region" aria-label="Tarifas escalonadas por habitación">
+          <div class="rate-sheet" role="region" aria-label="Packs fijos por cantidad de unidades">
             <div class="rate-line">
-              <span>De 1 a 15 habitaciones</span>
-              <strong>Q30.00 por habitación</strong>
+              <span>Pack Esencial · Hasta 15 unidades</span>
+              <strong>Q450.00 / mes</strong>
             </div>
             <div class="rate-line">
-              <span>De 16 a 40 habitaciones</span>
-              <strong>Q25.00 por habitación</strong>
+              <span>Pack Pro · De 16 a 35 unidades</span>
+              <strong>Q750.00 / mes</strong>
             </div>
             <div class="rate-line">
-              <span>De 41 habitaciones en adelante</span>
-              <strong>Q20.00 por habitación</strong>
+              <span>Pack Multi-sede · Desde 36 unidades</span>
+              <strong>Q750.00 + Q20.00 / u.</strong>
             </div>
           </div>
 
           <p class="rate-footnote">
-            Si administras más de una casa o edificio, todas tus sedes se suman bajo una misma cuenta mensual.
+            Todos los packs incluyen 30 días de prueba real con tus datos cargados. <a href="precios/" style="color: var(--indigo); font-weight: 600;">Ver comparativa completa y 2 meses gratis en pago anual</a>.
           </p>
         </div>
 
         <div class="pad-x estimator-chamber" aria-label="Estimador de inversión mensual">
           <div class="estimator-header">
             <div>
-              <label for="hilo-rooms-slider" class="estimator-label">Habitaciones administradas</label>
+              <label for="hilo-rooms-slider" class="estimator-label">Unidades administradas</label>
               <div>
                 <span id="hilo-rooms-out" class="estimator-rooms num">25</span>
-                <span class="estimator-unit">habitaciones</span>
+                <span id="hilo-rooms-unit" class="estimator-unit">unidades</span>
               </div>
             </div>
 
             <div class="estimator-total">
               <span class="estimator-label">Inversión mensual</span>
-              <div id="hilo-price-out" class="estimator-amount num" aria-live="polite">Q700.00 al mes</div>
+              <div id="hilo-price-out" class="estimator-amount num" aria-live="polite">Q750.00 al mes</div>
             </div>
           </div>
 
@@ -307,7 +307,7 @@
               min="1"
               max="120"
               value="25"
-              aria-label="Cantidad de habitaciones"
+              aria-label="Cantidad de unidades"
             >
           </div>
 
@@ -315,26 +315,26 @@
             <span>1</span>
             <span>40</span>
             <span>80</span>
-            <span>120 habitaciones</span>
+            <span>120 unidades</span>
           </div>
 
           <div id="hilo-savings-out" class="estimator-savings">
-            Ahorras <span class="remate-text">Q50.00 al mes</span> frente a la tarifa inicial de Q30.00.
+            <span class="remate-text">Pack Pro</span>: precio fijo al mes de 16 a 35 unidades con roles ilimitados.
           </div>
 
           <div class="estimator-actions">
             <a
               id="hilo-calc-wa"
               class="btn btn-primary btn-full"
-              href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%2025%20habitaciones%20y%20quiero%20agendar%20una%20demostraci%C3%B3n%20de%20Hilo%20(Q700.00%2Fmes)."
+              href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%2025%20unidades%20y%20quiero%20activar%20mi%20mes%20de%20prueba%20del%20Pack%20Pro%20(Q750.00%2Fmes)."
               target="_blank"
               rel="noopener noreferrer"
             >
-              Solicitar demostración para 25 habitaciones
+              Probar Pack Pro para 25 unidades
             </a>
 
             <p class="estimator-direct">
-              Atención directa en el <a href="tel:+50243182227" class="num">+502 4318-2227</a>
+              <a href="precios/">Comparar los 3 packs</a> · Atención directa en el <a href="tel:+50243182227" class="num">+502 4318-2227</a>
             </p>
           </div>
         </div>
@@ -510,19 +510,14 @@
         });
       }
 
-      /* ---------- 2. ESTIMADOR POR HABITACIÓN ---------- */
+      /* ---------- 2. ESTIMADOR POR PACKS ---------- */
       var slider = document.getElementById("hilo-rooms-slider");
       var sliderFill = document.getElementById("hilo-slider-fill");
       var roomsOut = document.getElementById("hilo-rooms-out");
+      var roomsUnit = document.getElementById("hilo-rooms-unit");
       var priceOut = document.getElementById("hilo-price-out");
       var savingsOut = document.getElementById("hilo-savings-out");
       var calcWa = document.getElementById("hilo-calc-wa");
-
-      var TIERS = [
-        { from: 1, max: 15, rate: 30 },
-        { from: 16, max: 40, rate: 25 },
-        { from: 41, max: Infinity, rate: 20 }
-      ];
 
       function formatQ(amount) {
         return "Q" + amount.toLocaleString("en-US", {
@@ -532,37 +527,42 @@
       }
 
       function updateEstimator() {
-        var rooms = parseInt(slider.value, 10);
-        var total = 0;
+        var units = parseInt(slider.value, 10);
+        var total = 450;
+        var pack = "Pack Esencial";
+        var detail = ": precio fijo al mes, tengas 5 o 15 unidades.";
 
-        TIERS.forEach(function (t) {
-          var count = Math.max(0, Math.min(rooms, t.max) - t.from + 1);
-          if (count > 0) {
-            total += count * t.rate;
-          }
-        });
+        if (units <= 15) {
+          total = 450;
+          pack = "Pack Esencial";
+          detail = ": precio fijo al mes, tengas 5 o 15 unidades.";
+        } else if (units <= 35) {
+          total = 750;
+          pack = "Pack Pro";
+          detail = ": precio fijo al mes de 16 a 35 unidades con roles ilimitados.";
+        } else {
+          total = 750 + (units - 35) * 20;
+          pack = "Pack Multi-sede";
+          detail = ": Q750.00 base + Q20.00 por cada unidad desde la 36.";
+        }
 
-        var savings = rooms * 30 - total;
-        var word = rooms === 1 ? " habitación" : " habitaciones";
-        var pct = (rooms - 1) / (120 - 1);
+        var word = units === 1 ? " unidad" : " unidades";
+        var pct = (units - 1) / (120 - 1);
 
         if (sliderFill) {
           sliderFill.style.transform = "scaleX(" + pct.toFixed(4) + ")";
         }
 
-        roomsOut.textContent = String(rooms);
-        priceOut.textContent = formatQ(total) + " al mes";
-
-        if (savings > 0) {
-          savingsOut.innerHTML =
-            'Ahorras <span class="remate-text">' + formatQ(savings) + " al mes</span> frente a la tarifa inicial de Q30.00.";
-        } else {
-          savingsOut.textContent = "Desde la habitación 16, cada una adicional baja a Q25.00.";
+        roomsOut.textContent = String(units);
+        if (roomsUnit) {
+          roomsUnit.textContent = units === 1 ? "unidad" : "unidades";
         }
+        priceOut.textContent = formatQ(total) + " al mes";
+        savingsOut.innerHTML = '<span class="remate-text">' + pack + "</span>" + detail;
 
-        var msg = "Hola David, administro " + rooms + word + " y quiero agendar una demostración de Hilo (" + formatQ(total) + "/mes).";
+        var msg = "Hola David, administro " + units + word + " y quiero activar mi mes de prueba del " + pack + " (" + formatQ(total) + "/mes).";
         calcWa.href = "https://wa.me/50243182227?text=" + encodeURIComponent(msg);
-        calcWa.textContent = "Solicitar demostración para " + rooms + word;
+        calcWa.textContent = "Probar " + pack + " para " + units + word;
       }
 
       slider.addEventListener("input", updateEstimator);
