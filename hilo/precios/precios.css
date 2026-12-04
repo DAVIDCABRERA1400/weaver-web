@@ -23,8 +23,8 @@
   --linea-oscura: rgba(255, 255, 255, 0.14);
 
   --radio: 6px;
-  --font-display: "Sora", system-ui, -apple-system, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", "Sora Fallback", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -315,7 +315,8 @@ button, input {
   white-space: nowrap;
 }
 
-.masthead .btn-primary {
+.masthead .btn-primary,
+.masthead .btn-secondary {
   min-height: 36px;
   padding: 7px 12px;
   font-size: 0.8125rem;
@@ -331,7 +332,8 @@ button, input {
     display: inline-block;
   }
 
-  .masthead .btn-primary {
+  .masthead .btn-primary,
+  .masthead .btn-secondary {
     min-height: 40px;
     padding: 9px 18px;
     font-size: 0.875rem;
