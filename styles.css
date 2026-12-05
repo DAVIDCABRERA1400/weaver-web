@@ -13,8 +13,8 @@
   --primary-soft: #EEEEFC;
   --accent: #FF6B4A;
 
-  /* Cielo del hero pixel art (contraste AA > 8:1 con --ink) */
-  --sky: #83BBE8;
+  /* Cielo del hero pixel art (muestreado de weaver-hero-pixel.jpg, contraste AA > 8:1 con --ink) */
+  --sky: #71B4DD;
 
   /* Estados de Hilo en mockups */
   --paid-ink: #115E34;
@@ -327,6 +327,8 @@ a {
 
 .hero-canvas {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--line);
@@ -337,51 +339,51 @@ a {
 .hero-art {
   display: block;
   width: 100%;
-  height: 220px;
-  object-fit: cover;
-  object-position: 65% bottom;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%);
 }
 
 @media (min-width: 960px) {
+  .hero-canvas {
+    display: block;
+    min-height: 600px;
+  }
+
   .hero-art {
     position: absolute;
     inset: 0;
     height: 100%;
+    object-fit: cover;
     object-position: center bottom;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: var(--s-24);
+  padding: var(--s-24) var(--s-24) 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--s-24);
-  align-items: end;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
   .hero-content {
-    padding: var(--s-48);
+    padding: var(--s-48) var(--s-48) 0;
   }
 }
 
 @media (min-width: 960px) {
   .hero-content {
-    min-height: 540px;
-    padding: var(--s-48);
+    min-height: 600px;
+    padding: var(--s-48) var(--s-48) 260px;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: var(--s-48);
-    align-items: center;
-  }
-
-  .hero-copy {
-    background-color: rgba(245, 246, 250, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    border-radius: var(--r-md);
-    padding: 32px;
-    box-shadow: 0 12px 32px -8px rgba(21, 23, 30, 0.16);
+    align-items: start;
   }
 }
 
@@ -459,19 +461,54 @@ a {
   }
 }
 
-/* Adelanto del teléfono de Hilo asomándose */
+/* Chips flotantes de Hilo sobre la escena (inspirados en cofounder.co) */
 
-.hero-peek {
-  display: flex;
-  justify-content: center;
+.hero-floats {
+  display: grid;
+  gap: var(--s-8);
+  justify-items: start;
 }
 
 @media (min-width: 960px) {
-  .hero-peek {
-    justify-content: flex-end;
+  .hero-floats {
+    justify-self: end;
     align-self: end;
-    margin-bottom: -72px;
+    justify-items: end;
+    margin-top: 88px;
   }
+}
+
+.hero-float-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  background-color: rgba(21, 23, 30, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--surface);
+  font-size: 0.8125rem;
+  box-shadow: 0 8px 20px -4px rgba(21, 23, 30, 0.28);
+}
+
+.hero-float-pill strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.float-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.float-dot--paid {
+  background-color: #34D399;
+}
+
+.float-dot--free {
+  background-color: #FBBF24;
 }
 
 .phone-peek {

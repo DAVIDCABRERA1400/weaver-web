@@ -52,14 +52,6 @@
     <section id="inicio" class="hero-section" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-canvas">
-          <img
-            class="hero-art"
-            src="assets/weaver/weaver-hero-pixel.jpg"
-            alt="Paisaje guatemalteco en pixel art con mesa de trabajo y tejido índigo y coral"
-            width="1408"
-            height="768"
-          >
-
           <div class="hero-content">
             <div class="hero-copy">
               <p class="weave-tag">
@@ -95,42 +87,30 @@
               </div>
             </div>
 
-            <!-- Adelanto visual de Hilo asomándose -->
-            <div class="hero-peek" aria-hidden="true">
-              <div class="phone-peek">
-                <div class="phone-screen">
-                  <div class="phone-notch"></div>
-                  <div class="app-header">
-                    <div class="app-brand">
-                      <img src="assets/hilo/hilo-simbolo-color.svg" alt="" width="18" height="18">
-                      <span class="app-title">Residencia Zona 13</span>
-                    </div>
-                    <span class="app-pill">Hilo</span>
-                  </div>
-
-                  <div class="peek-summary">
-                    <span>Cobrado</span>
-                    <strong class="num">Q7,300</strong>
-                  </div>
-
-                  <ul class="peek-list">
-                    <li class="peek-row">
-                      <span><strong>Hab. 101</strong> · Carlos Morales</span>
-                      <span class="status-badge status-badge--paid">Pagado</span>
-                    </li>
-                    <li class="peek-row">
-                      <span><strong>Hab. 102</strong> · Ana Lucía Gómez</span>
-                      <span class="status-badge status-badge--paid">Pagado</span>
-                    </li>
-                    <li class="peek-row">
-                      <span><strong>Hab. 202</strong> · Edgar Pérez</span>
-                      <span class="status-badge status-badge--late">Atrasado</span>
-                    </li>
-                  </ul>
-                </div>
+            <!-- Adelanto flotante de Hilo sobre la escena -->
+            <div class="hero-floats" aria-hidden="true">
+              <div class="hero-float-pill">
+                <span class="float-dot float-dot--paid"></span>
+                <span><strong>Hab. 101</strong> · Pagado · Q1,800</span>
+              </div>
+              <div class="hero-float-pill">
+                <span class="float-dot float-dot--paid"></span>
+                <span><strong>Hab. 102</strong> · Boleta aprobada · Q1,800</span>
+              </div>
+              <div class="hero-float-pill">
+                <span class="float-dot float-dot--free"></span>
+                <span><strong>Hab. 202</strong> · Disponible hoy · Q1,800</span>
               </div>
             </div>
           </div>
+
+          <img
+            class="hero-art"
+            src="assets/weaver/weaver-hero-pixel.jpg"
+            alt="Paisaje guatemalteco en pixel art con mesa de trabajo y tejido índigo y coral"
+            width="1408"
+            height="768"
+          >
         </div>
       </div>
     </section>
@@ -231,19 +211,32 @@
                 <div class="app-header">
                   <div class="app-brand">
                     <img src="assets/hilo/hilo-simbolo-color.svg" alt="" width="18" height="18">
-                    <span class="app-title">Solicitudes · Zona 13</span>
+                    <span class="app-title">Residencia Zona 13</span>
                   </div>
-                  <span class="app-pill num">2 hoy</span>
+                  <span class="app-pill">Hilo</span>
+                </div>
+
+                <div class="peek-summary">
+                  <span>Cobrado</span>
+                  <strong class="num">Q7,300</strong>
                 </div>
 
                 <ul class="peek-list">
                   <li class="peek-row">
-                    <span><strong>Hab. 104</strong> · Lavamanos</span>
-                    <span class="status-badge status-badge--late">Nuevo</span>
+                    <span><strong>Hab. 101</strong> · Carlos Morales</span>
+                    <span class="status-badge status-badge--paid">Pagado</span>
                   </li>
                   <li class="peek-row">
-                    <span><strong>Hab. 102</strong> · Foco pasillo</span>
-                    <span class="status-badge status-badge--paid">Resuelto</span>
+                    <span><strong>Hab. 102</strong> · Ana Lucía Gómez</span>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </li>
+                  <li class="peek-row">
+                    <span><strong>Hab. 104</strong> · Lavamanos</span>
+                    <span class="status-badge status-badge--free">En proceso</span>
+                  </li>
+                  <li class="peek-row">
+                    <span><strong>Hab. 202</strong> · Edgar Pérez</span>
+                    <span class="status-badge status-badge--late">Atrasado</span>
                   </li>
                 </ul>
               </div>
