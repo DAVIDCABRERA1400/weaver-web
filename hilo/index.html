@@ -4,382 +4,632 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F5F6FA">
-  <title>Hilo, por Weaver — Orden operativo para residencias y edificios en renta</title>
-  <meta name="description" content="Centraliza comprobantes de pago, tickets de mantenimiento, disponibilidad para ventas y control del dueño en un solo sistema. Agenda una demostración al +502 4318-2227.">
+  <title>Hilo, por Weaver — Cobrá tus rentas sin perseguir a nadie</title>
+  <meta name="description" content="Controlá inquilinos, pagos mensuales y cuartos disponibles desde un solo lugar, sin chats ni Excel. Escribinos por WhatsApp al +502 4318-2227.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://somosweaver.com/hilo/">
-  <meta property="og:title" content="Hilo, por Weaver — Residencias y habitaciones en orden">
-  <meta property="og:description" content="Deja de buscar comprobantes y quejas en distintos chats de WhatsApp. Demostración de 20 minutos al +502 4318-2227.">
+  <meta property="og:title" content="Hilo, por Weaver — Cobrá tus rentas sin perseguir a nadie">
+  <meta property="og:description" content="Controlá inquilinos, pagos mensuales y cuartos disponibles desde un solo lugar, sin chats ni Excel.">
   <meta property="og:image" content="https://somosweaver.com/assets/hilo/og-hilo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Fuentes alojadas en el sitio (OFL). Solo el juego latino, igual que Google Fonts. */
     @font-face { font-family: "Plus Jakarta Sans"; src: url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: "Sora"; src: url("../assets/fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    /* Respaldo con las medidas de cada fuente: el texto casi no salta cuando llega la fuente real. */
     @font-face { font-family: "Plus Jakarta Sans Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 103.2%; ascent-override: 100.8%; descent-override: 21.3%; line-gap-override: 0%; }
     @font-face { font-family: "Plus Jakarta Sans Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 800; size-adjust: 97.3%; ascent-override: 106.9%; descent-override: 22.6%; line-gap-override: 0%; }
     @font-face { font-family: "Sora Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 100 800; size-adjust: 104.9%; ascent-override: 92.5%; descent-override: 27.7%; line-gap-override: 0%; }
   </style>
   <link rel="icon" type="image/svg+xml" href="../assets/hilo/hilo-favicon.svg">
   <link rel="stylesheet" href="hilo.css">
-  <script>document.documentElement.classList.add("js-anim");</script>
 </head>
 <body class="hilo-page">
   <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido</a>
 
+  <!-- Barra superior mínima -->
   <header class="masthead">
-    <div class="frame pad-x masthead-inner">
+    <div class="wrap masthead-inner">
       <div class="brand-lockup">
         <a href="./" class="brand-home" aria-label="Hilo, inicio">
           <img src="../assets/hilo/hilo-simbolo-color.svg" alt="" width="28" height="28">
           <img src="../assets/hilo/hilo-wordmark-color.svg" alt="Hilo" width="48" height="28">
         </a>
         <span class="brand-rule" aria-hidden="true"></span>
-        <a href="../" class="brand-weaver">por Weaver</a>
+        <a href="../" class="brand-weaver">by Weaver</a>
       </div>
 
-      <div class="masthead-actions">
-        <a href="tel:+50243182227" class="masthead-phone">+502 4318-2227</a>
-        <a
-          class="btn btn-primary"
-          href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20Hilo%20y%20quiero%20agendar%20una%20demostraci%C3%B3n%20de%2020%20minutos."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Agendar demostración
-        </a>
-      </div>
+      <a
+        class="btn btn-primary masthead-cta"
+        href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Quiero Hilo
+      </a>
     </div>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <!-- ACTO I: Apertura Arquitectónica + Lente Interactiva por Rol + Concierge -->
-    <section class="band">
-      <div class="frame hero-grid">
-        <div class="pad-x hero-chamber">
-          <div>
-            <p class="hero-subject">Software para residencias, edificios de habitaciones y alquileres</p>
-            <h1 class="hero-title">Un edificio de habitaciones no debería administrarse buscando fotos en WhatsApp.</h1>
-          </div>
-
-          <div>
-            <p class="hero-prose">
-              Una boleta sin número de cuarto. Una fuga de agua enterrada entre mensajes de pago. Un contrato que vence el viernes sin que ventas se entere. Hilo reúne toda la operación de tu propiedad en un mismo lugar.
-            </p>
-
-            <div class="hero-footer-note">
-              <a href="#contraste">Ver qué cambia en la operación</a>
-              <a href="precios/">Ver planes y comparativa</a>
-            </div>
-          </div>
-        </div>
-
-        <aside class="console-chamber" aria-label="Perspectivas del sistema y contacto directo">
-          <div class="pad-x lens-block">
-            <span class="lens-caption">Elige quién mira el sistema</span>
-
-            <div class="lens-tabs" role="tablist" aria-label="Cambiar rol dentro del edificio">
-              <button
-                type="button"
-                id="role-tab-owner"
-                class="lens-tab"
-                role="tab"
-                aria-selected="true"
-                aria-controls="role-panel"
-              >
-                Dueño
-              </button>
-              <button
-                type="button"
-                id="role-tab-admin"
-                class="lens-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="role-panel"
-                tabindex="-1"
-              >
-                Administración
-              </button>
-              <button
-                type="button"
-                id="role-tab-sales"
-                class="lens-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="role-panel"
-                tabindex="-1"
-              >
-                Ventas
-              </button>
-              <button
-                type="button"
-                id="role-tab-tenant"
-                class="lens-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="role-panel"
-                tabindex="-1"
-              >
-                Inquilino
-              </button>
-              <span id="lens-tab-indicator" class="lens-tab-indicator" aria-hidden="true"></span>
-            </div>
-
-            <div id="role-panel" class="lens-body" role="tabpanel" aria-live="polite" aria-labelledby="role-tab-owner">
-              <p id="lens-quote" class="lens-quote">
-                Abres tu teléfono a cualquier hora y ves cuánto se ha cobrado en el mes, qué cuartos tienen atraso y cuál es tu ocupación real por sede.
-              </p>
-              <p id="lens-detail" class="lens-detail">
-                Sin pedir cortes manuales ni esperar a que alguien revise hojas de cálculo para saber cómo va tu negocio.
-              </p>
-              <div id="lens-outcome" class="lens-outcome">
-                Control financiero y ocupación real del edificio en tu celular.
-              </div>
-            </div>
-          </div>
-
-          <div class="pad-x concierge-block">
-            <h2 class="concierge-heading">Demostración privada de 20 minutos</h2>
-            <p class="concierge-sub">
-              Te muestro Hilo operando en vivo sobre un edificio o residencia con características como las tuyas.
-            </p>
-
-            <div class="concierge-phone-row">
-              <a href="tel:+50243182227" class="concierge-phone num">+502 4318-2227</a>
-              <span class="concierge-owner">David Cabrera, fundador de Weaver</span>
-            </div>
-
-            <div class="concierge-actions">
-              <a
-                class="btn btn-primary"
-                href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%20habitaciones%20y%20quiero%20agendar%20una%20demostraci%C3%B3n%20privada%20de%20Hilo."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Conversar por WhatsApp
-              </a>
-              <a href="tel:+50243182227" class="btn btn-secondary">Llamar ahora</a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Separador tejido de Hilo -->
-    <div class="thread-divider-band" aria-hidden="true">
-      <div class="frame pad-x">
-        <img src="../assets/hilo/hilo-separador.svg" alt="" class="thread-divider-img" width="1000" height="24">
-      </div>
-    </div>
-
-    <!-- ACTO II: Pliego Editorial de Contraste Operativo -->
-    <section id="contraste" class="band">
-      <div class="frame monograph-grid">
-        <div class="pad-x monograph-intro" data-reveal>
-          <div class="monograph-sticky">
-            <h2 class="section-title">Cuatro fugas silenciosas que drenan tiempo y renta cada mes.</h2>
-            <p class="section-prose">
-              No hace falta cambiar la forma en que tus inquilinos pagan en el banco; hace falta que esa información no termine dispersa en cuatro teléfonos distintos.
-            </p>
-          </div>
-        </div>
-
-        <div class="ledger-table" role="region" aria-label="Comparativa operativa de la residencia">
-          <div class="ledger-cols-head" aria-hidden="true">
-            <div class="ledger-col-label ledger-col-label--before">Cuando todo va suelto</div>
-            <div class="ledger-col-label ledger-col-label--after">Cuando corre en Hilo</div>
-          </div>
-
-          <div class="ledger-entry" data-reveal>
-            <h3 class="ledger-entry-subject">Comprobantes y recibos</h3>
-            <div class="ledger-entry-split">
-              <div class="ledger-cell ledger-cell--before">
-                <span class="ledger-mobile-key">Cuando todo va suelto</span>
-                Depósitos sin identificar en conversaciones distintas y horas cuadrando fotos borrosas contra estados de cuenta.
-              </div>
-              <div class="ledger-cell ledger-cell--after">
-                <span class="ledger-mobile-key">Cuando corre en Hilo</span>
-                Cada boleta entra ligada a su habitación desde el enlace del residente, se valida con un clic y genera su recibo en PDF al instante.
-              </div>
-            </div>
-          </div>
-
-          <div class="ledger-entry" data-reveal style="--reveal-delay: 50ms;">
-            <h3 class="ledger-entry-subject">Mantenimiento del edificio</h3>
-            <div class="ledger-entry-split">
-              <div class="ledger-cell ledger-cell--before">
-                <span class="ledger-mobile-key">Cuando todo va suelto</span>
-                Reclamos por fugas, chapas o limpieza sepultados entre comprobantes de pago o en formularios olvidados.
-              </div>
-              <div class="ledger-cell ledger-cell--after">
-                <span class="ledger-mobile-key">Cuando corre en Hilo</span>
-                Las solicitudes llegan aparte con foto y número de cuarto, para que conserjería y administración las cierren sin perder seguimiento.
-              </div>
-            </div>
-          </div>
-
-          <div class="ledger-entry" data-reveal style="--reveal-delay: 95ms;">
-            <h3 class="ledger-entry-subject">Rotación de habitaciones</h3>
-            <div class="ledger-entry-split">
-              <div class="ledger-cell ledger-cell--before">
-                <span class="ledger-mobile-key">Cuando todo va suelto</span>
-                Cuartos que pasan semanas vacíos porque nadie avisó a ventas qué contrato vencía o qué inquilino no renovará.
-              </div>
-              <div class="ledger-cell ledger-cell--after">
-                <span class="ledger-mobile-key">Cuando corre en Hilo</span>
-                El equipo comercial ve qué habitaciones están libres hoy y qué contratos están por terminar para colocarlos antes de perder renta.
-              </div>
-            </div>
-          </div>
-
-          <div class="ledger-entry" data-reveal style="--reveal-delay: 135ms;">
-            <h3 class="ledger-entry-subject">Visibilidad del propietario</h3>
-            <div class="ledger-entry-split">
-              <div class="ledger-cell ledger-cell--before">
-                <span class="ledger-mobile-key">Cuando todo va suelto</span>
-                Tener que preguntar cada semana cuánto falta por cobrar, qué habitaciones deben o cuántos cuartos están ocupados.
-              </div>
-              <div class="ledger-cell ledger-cell--after">
-                <span class="ledger-mobile-key">Cuando corre en Hilo</span>
-                Recaudación del mes, mora acumulada y disponibilidad por sede disponibles en vivo desde el teléfono del dueño.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACTO III: Condiciones claras y estimador -->
-    <section id="condiciones" class="band">
-      <div class="frame terms-grid">
-        <div class="pad-x terms-chamber" data-reveal>
-          <h2 class="section-title">Implementación acompañada y packs fijos sin sorpresas.</h2>
-          <p class="section-prose">
-            No entregamos cuentas vacías ni software abandonado. Cargamos tus sedes, unidades y contratos vigentes, acompañamos a tu equipo en el arranque y damos mantenimiento continuo todos los meses.
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <!-- Texto izquierda (desktop) / arriba (móvil) -->
+        <div class="hero-copy">
+          <p class="hero-mark">
+            <span class="hero-mark-dot" aria-hidden="true"></span>
+            <span>Hilo · Guatemala</span>
           </p>
 
-          <div class="rate-sheet" role="region" aria-label="Packs fijos por cantidad de unidades">
-            <div class="rate-line">
-              <span>Pack Esencial · Hasta 15 unidades</span>
-              <strong>Q450.00 / mes</strong>
-            </div>
-            <div class="rate-line">
-              <span>Pack Pro · De 16 a 35 unidades</span>
-              <strong>Q750.00 / mes</strong>
-            </div>
-            <div class="rate-line">
-              <span>Pack Multi-sede · Desde 36 unidades</span>
-              <strong>Q750.00 + Q20.00 / u.</strong>
-            </div>
-          </div>
+          <h1 id="hero-title" class="hero-title">Cobrá tus rentas sin perseguir a nadie.</h1>
 
-          <p class="rate-footnote">
-            Todos los packs incluyen 30 días de prueba real con tus datos cargados. <a href="precios/" style="color: var(--indigo); font-weight: 600;">Ver comparativa completa y 2 meses gratis en pago anual</a>.
+          <p class="hero-lead">
+            Controlá inquilinos, pagos mensuales y cuartos disponibles desde un solo lugar, sin chats ni Excel.
           </p>
-        </div>
 
-        <div class="pad-x estimator-chamber" aria-label="Estimador de inversión mensual">
-          <div class="estimator-header">
-            <div>
-              <label for="hilo-rooms-slider" class="estimator-label">Unidades administradas</label>
-              <div>
-                <span id="hilo-rooms-out" class="estimator-rooms num">25</span>
-                <span id="hilo-rooms-unit" class="estimator-unit">unidades</span>
-              </div>
-            </div>
-
-            <div class="estimator-total">
-              <span class="estimator-label">Inversión mensual</span>
-              <div id="hilo-price-out" class="estimator-amount num" aria-live="polite">Q750.00 al mes</div>
-            </div>
-          </div>
-
-          <div class="estimator-slider-wrap">
-            <span id="hilo-slider-fill" class="estimator-track-fill" aria-hidden="true"></span>
-            <input
-              id="hilo-rooms-slider"
-              class="estimator-slider"
-              type="range"
-              min="1"
-              max="120"
-              value="25"
-              aria-label="Cantidad de unidades"
-            >
-          </div>
-
-          <div class="estimator-scale num" aria-hidden="true">
-            <span>1</span>
-            <span>40</span>
-            <span>80</span>
-            <span>120 unidades</span>
-          </div>
-
-          <div id="hilo-savings-out" class="estimator-savings">
-            <span class="remate-text">Pack Pro</span>: precio fijo al mes de 16 a 35 unidades con roles ilimitados.
-          </div>
-
-          <div class="estimator-actions">
+          <div class="hero-cta-wrap">
             <a
-              id="hilo-calc-wa"
-              class="btn btn-primary btn-full"
-              href="https://wa.me/50243182227?text=Hola%20David%2C%20administro%2025%20unidades%20y%20quiero%20activar%20mi%20mes%20de%20prueba%20del%20Pack%20Pro%20(Q750.00%2Fmes)."
+              class="btn btn-primary hero-cta"
+              href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Probar Pack Pro para 25 unidades
+              <span>Quiero Hilo para mi propiedad</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
+          </div>
+        </div>
 
-            <p class="estimator-direct">
-              <a href="precios/">Comparar los 3 packs</a> · Atención directa en el <a href="tel:+50243182227" class="num">+502 4318-2227</a>
-            </p>
+        <!-- Teléfono protagonista derecha (desktop) / abajo (móvil) -->
+        <div class="hero-stage">
+          <div id="hilo-phone" class="phone-device" aria-label="Vista previa de Hilo en teléfono">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="app-header">
+                <div class="app-brand">
+                  <img src="../assets/hilo/hilo-simbolo-color.svg" alt="" width="20" height="20">
+                  <span class="app-title">Residencia Zona 13</span>
+                </div>
+                <span class="app-month">Noviembre</span>
+              </div>
+
+              <div class="app-summary">
+                <div class="app-summary-top">
+                  <span class="app-summary-label">Cobrado este mes</span>
+                  <span class="app-summary-meta num">de Q9,200</span>
+                </div>
+                <div id="app-total" class="app-summary-amount num" aria-live="polite">Q5,500</div>
+                <div class="app-progress-track" aria-hidden="true">
+                  <span id="app-progress" class="app-progress-fill"></span>
+                </div>
+              </div>
+
+              <ul class="room-list" aria-label="Estado de pagos por habitación">
+                <li class="room-item">
+                  <div class="room-info">
+                    <span class="room-name">Hab. 101</span>
+                    <span class="room-tenant">Carlos Morales</span>
+                  </div>
+                  <div class="room-right">
+                    <span class="room-amount num">Q1,800</span>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </div>
+                </li>
+
+                <li id="demo-room" class="room-item room-item--interactive">
+                  <div class="room-info">
+                    <span class="room-name">Hab. 102</span>
+                    <span class="room-tenant">Ana Lucía Gómez</span>
+                  </div>
+                  <div class="room-right">
+                    <span class="room-amount num">Q1,800</span>
+                    <div class="status-row">
+                      <span id="demo-badge" class="status-badge status-badge--pending">Pendiente</span>
+                      <button
+                        id="demo-validate-btn"
+                        type="button"
+                        class="room-action-btn"
+                        aria-label="Validar pago de Habitación 102"
+                      >
+                        Validar
+                      </button>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="room-item">
+                  <div class="room-info">
+                    <span class="room-name">Hab. 103</span>
+                    <span class="room-tenant">Diego Castillo</span>
+                  </div>
+                  <div class="room-right">
+                    <span class="room-amount num">Q2,000</span>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </div>
+                </li>
+
+                <li class="room-item">
+                  <div class="room-info">
+                    <span class="room-name">Hab. 201</span>
+                    <span class="room-tenant">Sofía Ramírez</span>
+                  </div>
+                  <div class="room-right">
+                    <span class="room-amount num">Q1,700</span>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </div>
+                </li>
+
+                <li class="room-item">
+                  <div class="room-info">
+                    <span class="room-name">Hab. 202</span>
+                    <span class="room-tenant">Edgar Pérez</span>
+                  </div>
+                  <div class="room-right">
+                    <span class="room-amount num">Q1,900</span>
+                    <span class="status-badge status-badge--late">Atrasado</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACTO IV: Cierre Privado en Grafito -->
-    <section class="band band--dark">
-      <div class="frame pad-x closing-chamber" data-reveal>
-        <h2 class="closing-title">Veinte minutos bastan para ver cómo quedaría ordenado tu edificio.</h2>
-
-        <div class="closing-split">
-          <div>
-            <span class="closing-phone-label">David Cabrera, fundador de Weaver (Ciudad de Guatemala)</span>
-            <a href="tel:+50243182227" class="closing-phone">+502 4318-2227</a>
+    <!-- 1.0 Cobros de renta (Texto izquierda + Laptop derecha) -->
+    <section id="cobros" class="feature-band feature-band--surface" aria-labelledby="f1-title">
+      <div class="wrap feature-grid feature-grid--laptop">
+        <div class="feature-copy">
+          <div class="feature-eyebrow">
+            <span class="feature-num num">1.0</span>
+            <span class="feature-label">Cobros de renta</span>
           </div>
+          <h2 id="f1-title" class="feature-title">Cobros claros sin revisar chats.</h2>
+          <p class="feature-lead">
+            Cada inquilino sube su boleta y vos ves al instante quién pagó.
+          </p>
+        </div>
 
-          <div class="closing-actions">
+        <div class="feature-media">
+          <div class="laptop-device" aria-label="Vista de cobros mensuales en laptop">
+            <div class="laptop-chrome" aria-hidden="true">
+              <div class="laptop-dots"><span></span><span></span><span></span></div>
+              <span class="laptop-url">app.somosweaver.com/cobros</span>
+            </div>
+
+            <div class="laptop-screen">
+              <div class="laptop-topbar">
+                <div>
+                  <span class="laptop-app-name">Residencia Zona 13 · Noviembre</span>
+                  <strong id="f1-total" class="laptop-app-kpi num">Q14,800 cobrados</strong>
+                </div>
+                <span id="f1-pending-pill" class="status-badge status-badge--pending">1 boleta por aprobar</span>
+              </div>
+
+              <ul class="laptop-table" aria-label="Pagos del mes en curso">
+                <li class="laptop-row">
+                  <span class="laptop-room">Hab. 101</span>
+                  <span class="laptop-tenant">Carlos Morales</span>
+                  <span class="laptop-amount num">Q1,800</span>
+                  <span class="status-badge status-badge--paid">Pagado</span>
+                </li>
+
+                <li id="f1-demo-row" class="laptop-row laptop-row--interactive">
+                  <span class="laptop-room">Hab. 102</span>
+                  <span class="laptop-tenant">Ana Lucía Gómez</span>
+                  <span class="laptop-amount num">Q1,800</span>
+                  <div class="status-row">
+                    <span id="f1-demo-badge" class="status-badge status-badge--pending">Pendiente</span>
+                    <button id="f1-approve-btn" type="button" class="room-action-btn" aria-pressed="false">Aprobar</button>
+                  </div>
+                </li>
+
+                <li class="laptop-row">
+                  <span class="laptop-room">Hab. 103</span>
+                  <span class="laptop-tenant">Diego Castillo</span>
+                  <span class="laptop-amount num">Q2,000</span>
+                  <span class="status-badge status-badge--paid">Pagado</span>
+                </li>
+
+                <li class="laptop-row">
+                  <span class="laptop-room">Hab. 202</span>
+                  <span class="laptop-tenant">Edgar Pérez</span>
+                  <span class="laptop-amount num">Q1,900</span>
+                  <span class="status-badge status-badge--late">Atrasado</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.0 Inquilinos (Teléfono izquierda + Texto derecha) -->
+    <section id="inquilinos" class="feature-band" aria-labelledby="f2-title">
+      <div class="wrap feature-grid feature-grid--reverse">
+        <div class="feature-copy">
+          <div class="feature-eyebrow">
+            <span class="feature-num num">2.0</span>
+            <span class="feature-label">Inquilinos</span>
+          </div>
+          <h2 id="f2-title" class="feature-title">Cada inquilino en su lugar.</h2>
+          <p class="feature-lead">
+            Contrato, vencimiento, teléfono y recibos ordenados en un solo perfil.
+          </p>
+        </div>
+
+        <div class="feature-media feature-media--phone">
+          <div class="phone-device phone-device--compact" aria-label="Perfil de inquilino en teléfono">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="tenant-head">
+                <span class="tenant-avatar" aria-hidden="true">AG</span>
+                <div class="tenant-meta">
+                  <strong class="tenant-name">Ana Lucía Gómez</strong>
+                  <span class="tenant-sub">Hab. 102 · +502 5412-8830</span>
+                </div>
+              </div>
+
+              <div class="tenant-stats">
+                <div class="tenant-stat">
+                  <span>Contrato</span>
+                  <strong>Vence 15 dic</strong>
+                </div>
+                <div class="tenant-stat">
+                  <span>Renta mensual</span>
+                  <strong class="num">Q1,800</strong>
+                </div>
+              </div>
+
+              <div class="tenant-receipts">
+                <span class="tenant-section-label">Recibos emitidos</span>
+                <div class="receipt-row">
+                  <span>Noviembre 2026</span>
+                  <strong class="num">Q1,800</strong>
+                  <span class="receipt-tag">PDF</span>
+                </div>
+                <div class="receipt-row">
+                  <span>Octubre 2026</span>
+                  <strong class="num">Q1,800</strong>
+                  <span class="receipt-tag">PDF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Intermedio de Conversión -->
+    <section class="mid-cta-band" aria-label="Contacto directo">
+      <div class="wrap mid-cta-inner">
+        <div class="mid-cta-copy">
+          <h2 class="mid-cta-title">Dejá de cuadrar pagos a fin de mes.</h2>
+          <p class="mid-cta-lead">Empezás con tus habitaciones cargadas y soporte directo en Guatemala.</p>
+        </div>
+
+        <a
+          class="btn btn-inverse mid-cta-btn"
+          href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Quiero Hilo para mi propiedad</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3.0 Quejas y solicitudes (Texto izquierda + Teléfono derecha) -->
+    <section id="quejas" class="feature-band feature-band--surface" aria-labelledby="f3-title">
+      <div class="wrap feature-grid">
+        <div class="feature-copy">
+          <div class="feature-eyebrow">
+            <span class="feature-num num">3.0</span>
+            <span class="feature-label">Quejas y solicitudes</span>
+          </div>
+          <h2 id="f3-title" class="feature-title">Reportes ordenados, aparte de los cobros.</h2>
+          <p class="feature-lead">
+            Plomería, luz y mantenimiento llegan por cuarto, aparte de tus pagos.
+          </p>
+        </div>
+
+        <div class="feature-media feature-media--phone">
+          <div class="phone-device phone-device--compact" aria-label="Solicitudes de mantenimiento en teléfono">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="app-header">
+                <div class="app-brand">
+                  <img src="../assets/hilo/hilo-simbolo-color.svg" alt="" width="20" height="20">
+                  <span class="app-title">Solicitudes · Zona 13</span>
+                </div>
+                <span class="app-month num">3 hoy</span>
+              </div>
+
+              <ul class="ticket-list" aria-label="Reportes recientes">
+                <li class="ticket-item">
+                  <div class="ticket-top">
+                    <span class="ticket-room">Hab. 104</span>
+                    <span class="status-badge status-badge--pending">En proceso</span>
+                  </div>
+                  <p class="ticket-desc">Fuga en lavamanos del baño</p>
+                </li>
+
+                <li id="f3-demo-ticket" class="ticket-item ticket-item--interactive">
+                  <div class="ticket-top">
+                    <span class="ticket-room">Hab. 201</span>
+                    <div class="status-row">
+                      <span id="f3-demo-badge" class="status-badge status-badge--late">Nuevo</span>
+                      <button id="f3-close-btn" type="button" class="room-action-btn" aria-pressed="false">Cerrar</button>
+                    </div>
+                  </div>
+                  <p class="ticket-desc">Chapa floja en puerta principal</p>
+                </li>
+
+                <li class="ticket-item">
+                  <div class="ticket-top">
+                    <span class="ticket-room">Hab. 102</span>
+                    <span class="status-badge status-badge--paid">Resuelto</span>
+                  </div>
+                  <p class="ticket-desc">Cambio de foco en pasillo</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.0 Estado de habitaciones (Laptop izquierda + Texto derecha) -->
+    <section id="habitaciones" class="feature-band" aria-labelledby="f4-title">
+      <div class="wrap feature-grid feature-grid--laptop feature-grid--reverse">
+        <div class="feature-copy">
+          <div class="feature-eyebrow">
+            <span class="feature-num num">4.0</span>
+            <span class="feature-label">Estado de habitaciones</span>
+          </div>
+          <h2 id="f4-title" class="feature-title">Ningún cuarto vacío por olvido.</h2>
+          <p class="feature-lead">
+            Mirá qué cuartos están libres hoy y qué contratos vencen pronto.
+          </p>
+        </div>
+
+        <div class="feature-media">
+          <div class="laptop-device" aria-label="Mapa de habitaciones en laptop">
+            <div class="laptop-chrome" aria-hidden="true">
+              <div class="laptop-dots"><span></span><span></span><span></span></div>
+              <span class="laptop-url">app.somosweaver.com/habitaciones</span>
+            </div>
+
+            <div class="laptop-screen">
+              <div class="laptop-topbar">
+                <div>
+                  <span class="laptop-app-name">Sede Zona 13</span>
+                  <strong class="laptop-app-kpi num">4 / 6 ocupadas</strong>
+                </div>
+                <span class="status-badge status-badge--paid">2 libres hoy</span>
+              </div>
+
+              <div class="units-grid" aria-label="Unidades de la sede">
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 101</strong>
+                    <span class="status-badge status-badge--paid">Ocupada</span>
+                  </div>
+                  <span class="unit-price num">Q1,800 / mes</span>
+                </div>
+
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 102</strong>
+                    <span class="status-badge status-badge--paid">Ocupada</span>
+                  </div>
+                  <span class="unit-price num">Q1,800 / mes</span>
+                </div>
+
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 104</strong>
+                    <span class="status-badge status-badge--pending">Vence 5d</span>
+                  </div>
+                  <span class="unit-price num">Q1,900 / mes</span>
+                </div>
+
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 201</strong>
+                    <span class="status-badge status-badge--paid">Ocupada</span>
+                  </div>
+                  <span class="unit-price num">Q1,700 / mes</span>
+                </div>
+
+                <div class="unit-tile unit-tile--free">
+                  <div class="unit-top">
+                    <strong>Hab. 202</strong>
+                    <span class="status-badge status-badge--free">Libre</span>
+                  </div>
+                  <span class="unit-price num">Q1,800 / mes</span>
+                </div>
+
+                <div class="unit-tile unit-tile--free">
+                  <div class="unit-top">
+                    <strong>Hab. 203</strong>
+                    <span class="status-badge status-badge--free">Libre</span>
+                  </div>
+                  <span class="unit-price num">Q2,000 / mes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section id="planes" class="plans-band" aria-labelledby="planes-title">
+      <div class="wrap">
+        <div class="plans-head">
+          <h2 id="planes-title" class="section-title">Precios claros según tus unidades.</h2>
+          <p class="section-lead">Un monto fijo al mes en quetzales, sin cobros escondidos.</p>
+        </div>
+
+        <div class="plans-list" role="region" aria-label="Planes mensuales de Hilo">
+          <article class="plan-row">
+            <div class="plan-info">
+              <h3 class="plan-name">Pack Esencial</h3>
+              <p class="plan-desc">Hasta 15 unidades · 1 sede y control completo de cobros</p>
+            </div>
+            <div class="plan-price-wrap">
+              <strong class="plan-price num">Q450</strong>
+              <span class="plan-unit">/ mes</span>
+            </div>
             <a
-              class="btn btn-inverse"
-              href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20Hilo%20y%20quiero%20agendar%20una%20demostraci%C3%B3n%20privada."
+              class="btn btn-secondary plan-cta"
+              href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Escribir por WhatsApp
+              Quiero Hilo
             </a>
-            <a href="tel:+50243182227" class="btn btn-dark-outline">Llamar por teléfono</a>
-          </div>
+          </article>
+
+          <article class="plan-row plan-row--featured">
+            <div class="plan-info">
+              <div class="plan-name-row">
+                <h3 class="plan-name">Pack Pro</h3>
+                <span class="plan-badge">Recomendado</span>
+              </div>
+              <p class="plan-desc">16 a 35 unidades · Hasta 3 sedes, equipo y alertas</p>
+            </div>
+            <div class="plan-price-wrap">
+              <strong class="plan-price num">Q750</strong>
+              <span class="plan-unit">/ mes</span>
+            </div>
+            <a
+              class="btn btn-primary plan-cta"
+              href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Quiero Hilo
+            </a>
+          </article>
+
+          <article class="plan-row">
+            <div class="plan-info">
+              <h3 class="plan-name">Pack Multi-sede</h3>
+              <p class="plan-desc">Desde 36 unidades · Sedes ilimitadas y soporte prioritario</p>
+            </div>
+            <div class="plan-price-wrap">
+              <strong class="plan-price num">Q750</strong>
+              <span class="plan-unit num">+ Q20 / u.</span>
+            </div>
+            <a
+              class="btn btn-secondary plan-cta"
+              href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Quiero Hilo
+            </a>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="preguntas" class="faq-band" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <h2 id="faq-title" class="section-title">Preguntas frecuentes.</h2>
+          <p class="section-lead">Lo esencial antes de arrancar con tu propiedad.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Necesito instalar algo en mi computadora o celular?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>No. Hilo funciona desde el navegador de tu teléfono o computadora, sin descargar nada.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Mis inquilinos tienen que descargar alguna aplicación?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>No. Reciben un enlace privado donde suben su boleta, descargan recibos y reportan arreglos.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo se cargan mis habitaciones e inquilinos actuales?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>Nos pasás tu lista y dejamos tu propiedad cargada desde el primer día.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo se paga la mensualidad en Guatemala?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>Aceptamos transferencia o depósito en bancos locales y emitimos factura contable cada mes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Hay contratos forzosos si decido cancelar?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>No. Pagás mes a mes y podés cancelar antes de tu siguiente corte sin penalizaciones.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque final -->
+    <section class="closing-band" aria-labelledby="closing-title">
+      <div class="wrap closing-inner">
+        <h2 id="closing-title" class="closing-title">Poné en orden tu propiedad hoy.</h2>
+        <p class="closing-lead">Escribinos por WhatsApp y te ayudamos a empezar esta misma semana.</p>
+        <a
+          class="btn btn-inverse btn-lg closing-cta"
+          href="https://wa.me/50243182227?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Hilo"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Quiero Hilo para mi propiedad</span>
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </div>
     </section>
   </main>
 
-  <footer class="band--dark">
-    <div class="frame pad-x colophon-bar">
-      <a href="./" aria-label="Hilo, inicio">
-        <img src="../assets/hilo/hilo-horizontal-negativo-grafito.svg" alt="Hilo, por Weaver" width="176" height="36">
-      </a>
-
-      <div class="colophon-links">
-        <a href="../">somosweaver.com</a>
-        <a href="tel:+50243182227" class="num">+502 4318-2227</a>
+  <!-- Footer sobrio -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/hilo/hilo-simbolo-negativo-grafito.svg" alt="" width="24" height="24">
+        <span>Hilo, by Weaver</span>
       </div>
 
-      <p class="colophon-note">Software desarrollado y acompañado en Guatemala por Weaver.</p>
+      <div class="footer-links">
+        <a href="../">Ir a Weaver</a>
+        <a href="tel:+50243182227" class="num">+502 4318-2227</a>
+        <span class="footer-city">Guatemala</span>
+      </div>
     </div>
   </footer>
 
@@ -387,203 +637,123 @@
     (function () {
       "use strict";
 
-      /* ---------- 1. LENTE INTERACTIVA POR ROL ---------- */
-      var ROLES = {
-        owner: {
-          quote: "Abres tu teléfono a cualquier hora y ves cuánto se ha cobrado en el mes, qué cuartos tienen atraso y cuál es tu ocupación real por sede.",
-          detail: "Sin pedir cortes manuales ni esperar a que alguien revise hojas de cálculo para saber cómo va tu negocio.",
-          outcome: "Control financiero y ocupación real del edificio en tu celular."
-        },
-        admin: {
-          quote: "Cada boleta entra ligada a su habitación para validarla en un toque y emitir recibo en PDF sin buscar entre conversaciones.",
-          detail: "Los reportes de plomería, electricidad o limpieza llegan aparte con foto y seguimiento ordenado hasta su cierre.",
-          outcome: "Cobros y tickets de mantenimiento dejan de mezclarse."
-        },
-        sales: {
-          quote: "Sabes hoy qué habitaciones están libres y cuáles tienen contrato próximo a vencer sin renovación.",
-          detail: "Cuando un inquilino avisa que no renovará su contrato, ventas lo ve de inmediato para ofrecer el cuarto con anticipación.",
-          outcome: "Menos días de habitaciones vacías entre salidas e ingresos."
-        },
-        tenant: {
-          quote: "Recibe un enlace personal para su cuarto donde consulta su saldo, sube la foto de su boleta y descarga sus recibos en PDF.",
-          detail: "Cuando necesita reportar un desperfecto en su habitación lo hace desde ese mismo espacio, sin llenar formularios aparte.",
-          outcome: "Cero aplicaciones por descargar y un solo canal claro."
-        }
-      };
+      var phone = document.getElementById("hilo-phone");
+      var room = document.getElementById("demo-room");
+      var badge = document.getElementById("demo-badge");
+      var btn = document.getElementById("demo-validate-btn");
+      var totalEl = document.getElementById("app-total");
+      var progressEl = document.getElementById("app-progress");
 
-      var roleTabs = [
-        { key: "owner", btn: document.getElementById("role-tab-owner") },
-        { key: "admin", btn: document.getElementById("role-tab-admin") },
-        { key: "sales", btn: document.getElementById("role-tab-sales") },
-        { key: "tenant", btn: document.getElementById("role-tab-tenant") }
-      ];
+      if (!room || !badge || !btn || !totalEl || !progressEl) return;
 
-      var rolePanel = document.getElementById("role-panel");
-      var quoteEl = document.getElementById("lens-quote");
-      var detailEl = document.getElementById("lens-detail");
-      var outcomeEl = document.getElementById("lens-outcome");
-      var tabIndicator = document.getElementById("lens-tab-indicator");
-      var activeRoleIndex = 0;
-      var switchRaf = 0;
+      var isPaid = false;
+      var paused = false;
 
-      function positionTabIndicator(btn, immediate) {
-        if (!tabIndicator || !btn) return;
-        if (immediate) {
-          tabIndicator.style.transition = "none";
-        }
-        tabIndicator.style.width = btn.offsetWidth + "px";
-        tabIndicator.style.transform = "translateX(" + btn.offsetLeft + "px)";
-        if (immediate) {
-          void tabIndicator.offsetWidth;
-          tabIndicator.style.transition = "";
-        }
-      }
-
-      function selectRole(index, moveFocus) {
-        var chosen = roleTabs[index];
-        var data = ROLES[chosen.key];
-        var alreadySelected = chosen.btn.getAttribute("aria-selected") === "true";
-        activeRoleIndex = index;
-
-        roleTabs.forEach(function (item, idx) {
-          var active = idx === index;
-          item.btn.setAttribute("aria-selected", String(active));
-          item.btn.tabIndex = active ? 0 : -1;
-        });
-
-        positionTabIndicator(chosen.btn, false);
-        rolePanel.setAttribute("aria-labelledby", chosen.btn.id);
-
-        if (!alreadySelected) {
-          if (switchRaf) {
-            cancelAnimationFrame(switchRaf);
-          }
-          rolePanel.classList.add("is-switching");
-          quoteEl.textContent = data.quote;
-          detailEl.textContent = data.detail;
-          outcomeEl.textContent = data.outcome;
-          void rolePanel.offsetWidth;
-          switchRaf = requestAnimationFrame(function () {
-            rolePanel.classList.remove("is-switching");
-            switchRaf = 0;
-          });
+      function applyState(paid) {
+        isPaid = paid;
+        if (paid) {
+          room.classList.add("room-item--just-paid");
+          badge.className = "status-badge status-badge--paid";
+          badge.textContent = "Pagado";
+          btn.classList.add("is-done");
+          btn.textContent = "Listo";
+          btn.setAttribute("aria-pressed", "true");
+          totalEl.textContent = "Q7,300";
+          progressEl.style.width = "79%";
         } else {
-          quoteEl.textContent = data.quote;
-          detailEl.textContent = data.detail;
-          outcomeEl.textContent = data.outcome;
-        }
-
-        if (moveFocus) {
-          chosen.btn.focus();
+          room.classList.remove("room-item--just-paid");
+          badge.className = "status-badge status-badge--pending";
+          badge.textContent = "Pendiente";
+          btn.classList.remove("is-done");
+          btn.textContent = "Validar";
+          btn.setAttribute("aria-pressed", "false");
+          totalEl.textContent = "Q5,500";
+          progressEl.style.width = "60%";
         }
       }
 
-      roleTabs.forEach(function (item, idx) {
-        item.btn.addEventListener("click", function () {
-          selectRole(idx, false);
-        });
-
-        item.btn.addEventListener("keydown", function (event) {
-          if (event.key === "ArrowRight") {
-            event.preventDefault();
-            selectRole((idx + 1) % roleTabs.length, true);
-          } else if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            selectRole((idx - 1 + roleTabs.length) % roleTabs.length, true);
-          } else if (event.key === "Home") {
-            event.preventDefault();
-            selectRole(0, true);
-          } else if (event.key === "End") {
-            event.preventDefault();
-            selectRole(roleTabs.length - 1, true);
-          }
-        });
+      room.addEventListener("click", function () {
+        applyState(!isPaid);
       });
 
-      positionTabIndicator(roleTabs[0].btn, true);
-      window.addEventListener("resize", function () {
-        positionTabIndicator(roleTabs[activeRoleIndex].btn, true);
-      });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () {
-          positionTabIndicator(roleTabs[activeRoleIndex].btn, true);
+      if (phone) {
+        phone.addEventListener("mouseenter", function () { paused = true; });
+        phone.addEventListener("mouseleave", function () { paused = false; });
+        phone.addEventListener("focusin", function () { paused = true; });
+        phone.addEventListener("focusout", function () { paused = false; });
+      }
+
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReduced) {
+        window.setTimeout(function () {
+          if (!paused) applyState(true);
+        }, 1600);
+
+        window.setInterval(function () {
+          if (!paused) applyState(!isPaid);
+        }, 3800);
+      }
+
+      /* 1.0 Aprobar boleta en laptop */
+      var f1Row = document.getElementById("f1-demo-row");
+      var f1Badge = document.getElementById("f1-demo-badge");
+      var f1Btn = document.getElementById("f1-approve-btn");
+      var f1Total = document.getElementById("f1-total");
+      var f1Pill = document.getElementById("f1-pending-pill");
+
+      if (f1Row && f1Badge && f1Btn && f1Total && f1Pill) {
+        var f1Paid = false;
+        f1Row.addEventListener("click", function () {
+          f1Paid = !f1Paid;
+          if (f1Paid) {
+            f1Row.classList.add("room-item--just-paid");
+            f1Badge.className = "status-badge status-badge--paid";
+            f1Badge.textContent = "Pagado";
+            f1Btn.classList.add("is-done");
+            f1Btn.textContent = "Listo";
+            f1Btn.setAttribute("aria-pressed", "true");
+            f1Total.textContent = "Q16,600 cobrados";
+            f1Pill.className = "status-badge status-badge--paid";
+            f1Pill.textContent = "Al día este mes";
+          } else {
+            f1Row.classList.remove("room-item--just-paid");
+            f1Badge.className = "status-badge status-badge--pending";
+            f1Badge.textContent = "Pendiente";
+            f1Btn.classList.remove("is-done");
+            f1Btn.textContent = "Aprobar";
+            f1Btn.setAttribute("aria-pressed", "false");
+            f1Total.textContent = "Q14,800 cobrados";
+            f1Pill.className = "status-badge status-badge--pending";
+            f1Pill.textContent = "1 boleta por aprobar";
+          }
         });
       }
 
-      /* ---------- 2. ESTIMADOR POR PACKS ---------- */
-      var slider = document.getElementById("hilo-rooms-slider");
-      var sliderFill = document.getElementById("hilo-slider-fill");
-      var roomsOut = document.getElementById("hilo-rooms-out");
-      var roomsUnit = document.getElementById("hilo-rooms-unit");
-      var priceOut = document.getElementById("hilo-price-out");
-      var savingsOut = document.getElementById("hilo-savings-out");
-      var calcWa = document.getElementById("hilo-calc-wa");
+      /* 3.0 Cerrar solicitud en teléfono */
+      var f3Ticket = document.getElementById("f3-demo-ticket");
+      var f3Badge = document.getElementById("f3-demo-badge");
+      var f3Btn = document.getElementById("f3-close-btn");
 
-      function formatQ(amount) {
-        return "Q" + amount.toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
+      if (f3Ticket && f3Badge && f3Btn) {
+        var f3Closed = false;
+        f3Ticket.addEventListener("click", function () {
+          f3Closed = !f3Closed;
+          if (f3Closed) {
+            f3Ticket.classList.add("room-item--just-paid");
+            f3Badge.className = "status-badge status-badge--paid";
+            f3Badge.textContent = "Resuelto";
+            f3Btn.classList.add("is-done");
+            f3Btn.textContent = "Listo";
+            f3Btn.setAttribute("aria-pressed", "true");
+          } else {
+            f3Ticket.classList.remove("room-item--just-paid");
+            f3Badge.className = "status-badge status-badge--late";
+            f3Badge.textContent = "Nuevo";
+            f3Btn.classList.remove("is-done");
+            f3Btn.textContent = "Cerrar";
+            f3Btn.setAttribute("aria-pressed", "false");
+          }
         });
-      }
-
-      function updateEstimator() {
-        var units = parseInt(slider.value, 10);
-        var total = 450;
-        var pack = "Pack Esencial";
-        var detail = ": precio fijo al mes, tengas 5 o 15 unidades.";
-
-        if (units <= 15) {
-          total = 450;
-          pack = "Pack Esencial";
-          detail = ": precio fijo al mes, tengas 5 o 15 unidades.";
-        } else if (units <= 35) {
-          total = 750;
-          pack = "Pack Pro";
-          detail = ": precio fijo al mes de 16 a 35 unidades con roles ilimitados.";
-        } else {
-          total = 750 + (units - 35) * 20;
-          pack = "Pack Multi-sede";
-          detail = ": Q750.00 base + Q20.00 por cada unidad desde la 36.";
-        }
-
-        var word = units === 1 ? " unidad" : " unidades";
-        var pct = (units - 1) / (120 - 1);
-
-        if (sliderFill) {
-          sliderFill.style.transform = "scaleX(" + pct.toFixed(4) + ")";
-        }
-
-        roomsOut.textContent = String(units);
-        if (roomsUnit) {
-          roomsUnit.textContent = units === 1 ? "unidad" : "unidades";
-        }
-        priceOut.textContent = formatQ(total) + " al mes";
-        savingsOut.innerHTML = '<span class="remate-text">' + pack + "</span>" + detail;
-
-        var msg = "Hola David, administro " + units + word + " y quiero activar mi mes de prueba del " + pack + " (" + formatQ(total) + "/mes).";
-        calcWa.href = "https://wa.me/50243182227?text=" + encodeURIComponent(msg);
-        calcWa.textContent = "Probar " + pack + " para " + units + word;
-      }
-
-      slider.addEventListener("input", updateEstimator);
-      updateEstimator();
-
-      /* ---------- 3. REVELACIÓN AL DESPLAZAR ---------- */
-      var revealTargets = document.querySelectorAll("[data-reveal]");
-      if (revealTargets.length) {
-        if (!("IntersectionObserver" in window)) {
-          revealTargets.forEach(function (el) { el.classList.add("is-visible"); });
-        } else {
-          var revealObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.1, rootMargin: "0px 0px -36px 0px" });
-          revealTargets.forEach(function (el) { revealObserver.observe(el); });
-        }
       }
     })();
   </script>

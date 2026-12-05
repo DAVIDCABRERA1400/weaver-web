@@ -4,22 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F5F6FA">
-  <title>Weaver — Tejemos software para negocios reales</title>
-  <meta name="description" content="Desarrollamos productos SaaS para nichos en Guatemala con inteligencia de negocios integrada, mantenimiento mensual y control en tiempo real en el teléfono del dueño.">
+  <title>Weaver — Conectamos las piezas de tu negocio</title>
+  <meta name="description" content="Creamos software simple para negocios en Guatemala. Empezamos con Hilo, para quienes administran rentas.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://somosweaver.com/">
-  <meta property="og:title" content="Weaver — Software e inteligencia de negocios en Guatemala">
-  <meta property="og:description" content="Productos SaaS para nichos con acompañamiento mensual y el control del negocio en tu celular. Conoce Hilo.">
+  <meta property="og:title" content="Weaver — Conectamos las piezas de tu negocio">
+  <meta property="og:description" content="Creamos software simple para negocios en Guatemala. Empezamos con Hilo, para quienes administran rentas.">
   <meta property="og:image" content="https://somosweaver.com/assets/hilo/og-hilo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Fuentes alojadas en el sitio (OFL). Solo el juego latino, igual que Google Fonts. */
     @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    /* Respaldo con las medidas de cada fuente: el texto casi no salta cuando llega la fuente real. */
     @font-face { font-family: "Plus Jakarta Sans Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 103.2%; ascent-override: 100.8%; descent-override: 21.3%; line-gap-override: 0%; }
     @font-face { font-family: "Plus Jakarta Sans Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 800; size-adjust: 97.3%; ascent-override: 106.9%; descent-override: 22.6%; line-gap-override: 0%; }
     @font-face { font-family: "Sora Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 100 800; size-adjust: 104.9%; ascent-override: 92.5%; descent-override: 27.7%; line-gap-override: 0%; }
@@ -31,243 +29,403 @@
 <body class="weaver-page">
   <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido</a>
 
-  <!-- Navbar sólida sobre Niebla -->
-  <header class="weaver-nav">
-    <div class="wrap weaver-nav-inner">
-      <a href="#inicio" class="weaver-logo-link" aria-label="Weaver, inicio">
+  <!-- Barra superior sólida -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="#inicio" class="brand-home" aria-label="Weaver, inicio">
         <img src="assets/weaver/weaver-simbolo-color.svg" alt="" width="30" height="30">
-        <img src="assets/weaver/weaver-wordmark-color.svg" alt="Weaver" width="110" height="28">
+        <img src="assets/weaver/weaver-wordmark-color.svg" alt="Weaver" width="108" height="28">
       </a>
 
-      <nav aria-label="Navegación principal">
-        <ul class="weaver-nav-links">
-          <li><a href="#ecosistema">Ecosistema</a></li>
-          <li><a href="#manifiesto">Manifiesto</a></li>
-          <li><a href="hilo/">Hilo</a></li>
-        </ul>
+      <nav class="masthead-nav" aria-label="Navegación principal">
+        <a href="#hilo">Hilo</a>
+        <a href="#a-medida">A medida</a>
+        <a href="#proceso">Cómo trabajamos</a>
       </nav>
 
-      <a
-        class="btn btn-primary"
-        href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20la%20p%C3%A1gina%20de%20Weaver%20y%20quiero%20platicar%20sobre%20mi%20negocio."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Hablemos
-      </a>
+      <a href="hilo/" class="btn btn-primary masthead-cta">Conocer Hilo</a>
     </div>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <!-- 1. HERO EDITORIAL DE ANCHO COMPLETO -->
-    <section id="inicio" class="weaver-hero">
-      <div class="weaver-hero-weave" aria-hidden="true"></div>
-
-      <div class="wrap weaver-hero-inner">
-        <h1 class="weaver-h1">Tejemos software para negocios reales.</h1>
-
-        <div class="weaver-hero-subrow">
-          <p class="weaver-hero-lead">
-            Construimos productos SaaS e inteligencia de negocios en Guatemala para empresas cuya operación sigue partida entre chats y Excel. Tu equipo trabaja ordenado y tú llevas toda la vuelta del negocio en la palma de la mano, con soporte y mantenimiento mensual.
-          </p>
-
-          <div class="weaver-hero-actions">
-            <a href="hilo/" class="btn btn-primary">Explorar Hilo →</a>
-            <a
-              class="btn btn-secondary"
-              href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20Weaver%20y%20quiero%20platicar%20sobre%20mi%20operaci%C3%B3n."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Escribir por WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="weaver-separator" aria-hidden="true">
-      <span class="weaver-separator-line"></span>
-      <svg class="weaver-separator-weave" viewBox="0 0 48 20" fill="none">
-        <path d="M 0 10 L 8 10 M 16 10 L 32 10 M 40 10 L 48 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
-        <path d="M 12 3 L 12 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
-        <path d="M 24 3 L 24 7.5 M 24 12.5 L 24 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
-        <path d="M 36 3 L 36 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
-      </svg>
-      <span class="weaver-separator-line"></span>
-      <span class="weaver-separator-knot"></span>
-    </div>
-
-    <!-- 2. BENTO GRID DEL ECOSISTEMA -->
-    <section id="ecosistema" class="bento-section">
+    <!-- Hero Escénico -->
+    <section id="inicio" class="hero-section" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="bento-head" data-reveal>
-          <div>
-            <span class="bento-kicker">Ecosistema Weaver</span>
-            <h2 class="bento-title">Un producto en marcha, un mismo oficio.</h2>
-          </div>
-        </div>
+        <div class="hero-canvas">
+          <img
+            class="hero-art"
+            src="assets/weaver/weaver-hero-pixel.jpg"
+            alt="Paisaje guatemalteco en pixel art con mesa de trabajo y tejido índigo y coral"
+            width="1408"
+            height="768"
+          >
 
-        <div class="bento-grid">
-          <!-- Bloque principal grande: Preview visual real de Hilo -->
-          <article class="bento-card bento-hilo" data-reveal aria-label="Hilo, software para residencias y alquileres">
-            <div class="bento-hilo-top">
-              <img src="assets/hilo/hilo-horizontal-color.svg" alt="Hilo, por Weaver" width="142" height="32">
-              <span class="bento-hilo-tag">Disponible hoy · Guatemala</span>
-            </div>
-
-            <div>
-              <h3 class="bento-hilo-title">Cobros, quejas y habitaciones disponibles sin perseguir chats.</h3>
-              <p class="bento-hilo-desc">
-                Tu inquilino sube su boleta. Tú la validas con un clic y sabes al instante cuánto cobraste en el mes, qué cuartos están en mora y qué contratos vencen pronto.
+          <div class="hero-content">
+            <div class="hero-copy">
+              <p class="weave-tag">
+                <svg class="weave-stitch" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+                  <path d="M1 5H5M11 5H15M8 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Weaver · Guatemala</span>
+                <span class="weave-knot" aria-hidden="true"></span>
               </p>
-            </div>
 
-            <div class="hilo-preview-frame">
-              <div class="hilo-preview-strip">
-                <span class="num"><strong>Este mes cobraste Q24,300.00</strong> de Q26,150.00</span>
-                <span class="hilo-preview-pill">1 boleta por revisar · Hab. 4</span>
-              </div>
+              <h1 id="hero-title" class="hero-title">Conectamos las piezas de tu negocio.</h1>
 
-              <div class="hilo-preview-shot">
-                <img
-                  src="assets/hilo/capturas/hilo-matriz-cobros.webp"
-                  alt="Vista real de Hilo mostrando el tablero mensual de cobros por habitación"
-                  width="1024"
-                  height="564"
-                  loading="lazy"
+              <p class="hero-lead">
+                Creamos software simple para negocios en Guatemala. Empezamos con Hilo, para quienes administran rentas.
+              </p>
+
+              <div class="hero-actions">
+                <a href="hilo/" class="btn btn-primary hero-cta-main">
+                  <span>Conocer Hilo</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a
+                  class="link-subtle"
+                  href="https://wa.me/50243182227?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20a%20medida%20con%20Weaver"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
+                  ¿Necesitás algo a medida?
+                </a>
               </div>
             </div>
 
-            <div class="bento-hilo-foot">
-              <div class="bento-hilo-price">
-                <span>Packs fijos por cantidad de unidades</span>
-                <strong class="num">Desde Q450.00 / mes</strong>
-              </div>
+            <!-- Adelanto visual de Hilo asomándose -->
+            <div class="hero-peek" aria-hidden="true">
+              <div class="phone-peek">
+                <div class="phone-screen">
+                  <div class="phone-notch"></div>
+                  <div class="app-header">
+                    <div class="app-brand">
+                      <img src="assets/hilo/hilo-simbolo-color.svg" alt="" width="18" height="18">
+                      <span class="app-title">Residencia Zona 13</span>
+                    </div>
+                    <span class="app-pill">Hilo</span>
+                  </div>
 
-              <a href="hilo/" class="btn btn-primary">Conocer Hilo por dentro →</a>
-            </div>
-          </article>
+                  <div class="peek-summary">
+                    <span>Cobrado</span>
+                    <strong class="num">Q7,300</strong>
+                  </div>
 
-          <!-- Bloque secundario en Grafito con trama al 12% -->
-          <article id="manifiesto" class="bento-card bento-manifesto" data-reveal style="--reveal-delay: 55ms;" aria-label="Manifiesto de Weaver">
-            <div class="manifesto-head">
-              <img src="assets/weaver/weaver-simbolo-negativo-grafito.svg" alt="Símbolo de Weaver" width="44" height="44">
-              <span class="manifesto-pill">Acompañamiento real</span>
-            </div>
-
-            <h3 class="manifesto-quote">
-              “No te vendemos un usuario para olvidarnos de tu empresa.”
-            </h3>
-
-            <p class="manifesto-body">
-              Cada cuenta arranca cargada con tus habitaciones y contratos reales. Damos mantenimiento todos los meses y respondemos el mismo día por WhatsApp.
-            </p>
-
-            <ul class="manifesto-list">
-              <li><span class="manifesto-dot" aria-hidden="true"></span><span>Carga inicial con tus datos reales</span></li>
-              <li><span class="manifesto-dot" aria-hidden="true"></span><span>Mantenimiento y mejoras continuas cada mes</span></li>
-              <li><span class="manifesto-dot" aria-hidden="true"></span><span>Soporte directo sin tickets eternos</span></li>
-            </ul>
-          </article>
-
-          <!-- Bloque de Inteligencia de Negocios en la palma de la mano -->
-          <article class="bento-card bento-bi" data-reveal style="--reveal-delay: 105ms;" aria-label="Inteligencia de negocios en tu celular">
-            <div>
-              <span class="bi-kicker">Inteligencia de negocios</span>
-              <h3 class="bi-title">Toda la vuelta de tu operación en el celular del dueño.</h3>
-              <p class="bi-copy">
-                Sin esperar cuadros al cierre de mes: cada boleta validada y cada contrato por vencer actualizan tus indicadores al instante.
-              </p>
-            </div>
-
-            <div class="bi-metrics">
-              <div class="bi-metric-tile">
-                <span>Cobrado este mes</span>
-                <strong class="num">Q24,300.00</strong>
-              </div>
-              <div class="bi-metric-tile">
-                <span>Por recuperar</span>
-                <strong class="remate-text num">Q1,850.00</strong>
+                  <ul class="peek-list">
+                    <li class="peek-row">
+                      <span><strong>Hab. 101</strong> · Carlos Morales</span>
+                      <span class="status-badge status-badge--paid">Pagado</span>
+                    </li>
+                    <li class="peek-row">
+                      <span><strong>Hab. 102</strong> · Ana Lucía Gómez</span>
+                      <span class="status-badge status-badge--paid">Pagado</span>
+                    </li>
+                    <li class="peek-row">
+                      <span><strong>Hab. 202</strong> · Edgar Pérez</span>
+                      <span class="status-badge status-badge--late">Atrasado</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </article>
-
-          <!-- Bloque pequeño: Próximo producto en desarrollo -->
-          <article class="bento-card bento-next" data-reveal style="--reveal-delay: 60ms;" aria-label="Próximo producto de nicho en desarrollo">
-            <div class="bento-next-left">
-              <div class="bento-next-plus" aria-hidden="true">+</div>
-              <div>
-                <div class="bento-next-kicker">Próximo producto en desarrollo</div>
-                <h3 class="bento-next-title">¿Tu negocio todavía opera entre chats de WhatsApp y hojas de Excel rotas?</h3>
-                <p class="bento-next-desc">
-                  Estamos investigando el siguiente nicho operativo en Guatemala. Cuéntanos cómo trabaja tu empresa y evaluamos construir una herramienta hecha a medida de ese problema.
-                </p>
-              </div>
-            </div>
-
-            <a
-              class="btn btn-secondary bento-next-cta"
-              href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20Weaver%20y%20quiero%20proponer%20un%20problema%20de%20nicho%20en%20mi%20negocio."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Proponer un problema de nicho →
-            </a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. CIERRE EN GRAFITO -->
-    <section class="weaver-closing">
-      <div class="wrap weaver-closing-inner" data-reveal>
+    <!-- 1.0 Hilo como protagonista -->
+    <section id="hilo" class="section-band section-band--surface" aria-labelledby="hilo-title">
+      <div class="wrap">
+        <div class="hilo-head" data-reveal>
+          <div class="section-eyebrow">
+            <svg class="weave-stitch" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+              <path d="M1 5H5M11 5H15M8 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="section-num num">1.0</span>
+            <span class="section-kicker">Hilo, by Weaver</span>
+            <span class="weave-knot" aria-hidden="true"></span>
+          </div>
+
+          <h2 id="hilo-title" class="section-title">Cobrá tus rentas sin perseguir pagos.</h2>
+          <p class="section-lead">
+            Nuestro software ordena inquilinos, cobros mensuales, quejas y habitaciones en un solo lugar.
+          </p>
+        </div>
+
+        <div class="hilo-showcase" data-reveal>
+          <!-- Laptop de Hilo -->
+          <div class="laptop-device" aria-label="Vista de habitaciones en Hilo">
+            <div class="laptop-chrome" aria-hidden="true">
+              <div class="laptop-dots"><span></span><span></span><span></span></div>
+              <span class="laptop-url">app.somosweaver.com</span>
+            </div>
+
+            <div class="laptop-screen">
+              <div class="laptop-topbar">
+                <div>
+                  <span class="laptop-app-name">Sede Zona 13 · Noviembre</span>
+                  <strong class="laptop-app-kpi num">Q14,800 cobrados</strong>
+                </div>
+                <span class="status-badge status-badge--paid">4 / 6 ocupadas</span>
+              </div>
+
+              <div class="units-grid">
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 101</strong>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </div>
+                  <span class="unit-sub">Carlos Morales · Q1,800</span>
+                </div>
+
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 102</strong>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </div>
+                  <span class="unit-sub">Ana Lucía Gómez · Q1,800</span>
+                </div>
+
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 103</strong>
+                    <span class="status-badge status-badge--paid">Pagado</span>
+                  </div>
+                  <span class="unit-sub">Diego Castillo · Q2,000</span>
+                </div>
+
+                <div class="unit-tile">
+                  <div class="unit-top">
+                    <strong>Hab. 201</strong>
+                    <span class="status-badge status-badge--late">Atrasado</span>
+                  </div>
+                  <span class="unit-sub">Edgar Pérez · Q1,900</span>
+                </div>
+
+                <div class="unit-tile unit-tile--free">
+                  <div class="unit-top">
+                    <strong>Hab. 202</strong>
+                    <span class="status-badge status-badge--free">Libre</span>
+                  </div>
+                  <span class="unit-sub num">Q1,800 / mes</span>
+                </div>
+
+                <div class="unit-tile unit-tile--free">
+                  <div class="unit-top">
+                    <strong>Hab. 203</strong>
+                    <span class="status-badge status-badge--free">Libre</span>
+                  </div>
+                  <span class="unit-sub num">Q2,000 / mes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teléfono de Hilo -->
+          <div class="hilo-phone-stage" aria-hidden="true">
+            <div class="phone-peek">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="app-header">
+                  <div class="app-brand">
+                    <img src="assets/hilo/hilo-simbolo-color.svg" alt="" width="18" height="18">
+                    <span class="app-title">Solicitudes · Zona 13</span>
+                  </div>
+                  <span class="app-pill num">2 hoy</span>
+                </div>
+
+                <ul class="peek-list">
+                  <li class="peek-row">
+                    <span><strong>Hab. 104</strong> · Lavamanos</span>
+                    <span class="status-badge status-badge--late">Nuevo</span>
+                  </li>
+                  <li class="peek-row">
+                    <span><strong>Hab. 102</strong> · Foco pasillo</span>
+                    <span class="status-badge status-badge--paid">Resuelto</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="hilo-benefits" data-reveal>
+          <li class="hilo-benefit-item">
+            <span class="benefit-dot" aria-hidden="true"></span>
+            <div><strong>Cobros al día:</strong> <span>sabés en segundos quién pagó y quién falta.</span></div>
+          </li>
+          <li class="hilo-benefit-item">
+            <span class="benefit-dot" aria-hidden="true"></span>
+            <div><strong>Inquilinos ordenados:</strong> <span>contratos, recibos y contactos en un perfil.</span></div>
+          </li>
+          <li class="hilo-benefit-item">
+            <span class="benefit-dot" aria-hidden="true"></span>
+            <div><strong>Quejas aparte:</strong> <span>mantenimiento por cuarto, sin mezclar con pagos.</span></div>
+          </li>
+          <li class="hilo-benefit-item">
+            <span class="benefit-dot" aria-hidden="true"></span>
+            <div><strong>Cuartos visibles:</strong> <span>mirás qué habitaciones están libres hoy.</span></div>
+          </li>
+        </ul>
+
+        <div class="hilo-cta-row" data-reveal>
+          <a href="hilo/" class="btn btn-primary">
+            <span>Conocer Hilo</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="hilo-future-note">Hilo es el primero de los productos que estamos construyendo en Weaver.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.0 Desarrollo a medida (sobrio y secundario) -->
+    <section id="a-medida" class="section-band" aria-labelledby="medida-title">
+      <div class="wrap custom-box" data-reveal>
         <div>
-          <h2 class="weaver-closing-title">Si manejas rentas o habitaciones hoy, empieza por probar Hilo.</h2>
-          <p class="weaver-closing-sub">
-            Platicamos 20 minutos por WhatsApp o videollamada, vemos tu operación actual y te mostramos cómo quedaría montada desde el día uno.
+          <div class="section-eyebrow">
+            <svg class="weave-stitch" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+              <path d="M1 5H5M11 5H15M8 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="section-num num">2.0</span>
+            <span class="section-kicker">Desarrollo a medida</span>
+          </div>
+
+          <h2 id="medida-title" class="custom-title">Construimos Hilo. También podemos construir lo tuyo.</h2>
+          <p class="section-lead">
+            Hacemos landing pages, sistemas de citas y herramientas de control interno para negocios en Guatemala.
           </p>
         </div>
 
         <a
-          class="btn btn-inverse"
-          href="https://wa.me/50243182227?text=Hola%20David%2C%20quiero%20agendar%20una%20demo%20de%20Hilo."
+          class="link-subtle"
+          href="https://wa.me/50243182227?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20a%20medida%20con%20Weaver"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Hablar por WhatsApp →
+          <span>Cotizar un proyecto a medida →</span>
         </a>
+      </div>
+    </section>
+
+    <!-- 3.0 Cómo trabajamos -->
+    <section id="proceso" class="section-band section-band--surface" aria-labelledby="proceso-title">
+      <div class="wrap" data-reveal>
+        <div class="section-eyebrow">
+          <svg class="weave-stitch" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+            <path d="M1 5H5M11 5H15M8 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="section-num num">3.0</span>
+          <span class="section-kicker">Cómo trabajamos</span>
+        </div>
+
+        <h2 id="proceso-title" class="section-title">De tu idea a software funcionando.</h2>
+
+        <ol class="process-track">
+          <li class="process-step">
+            <span class="process-node" aria-hidden="true"></span>
+            <span class="process-step-num num">01</span>
+            <h3 class="process-step-title">Conversamos</h3>
+            <p class="process-step-desc">Entendemos cómo opera tu negocio hoy.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-node" aria-hidden="true"></span>
+            <span class="process-step-num num">02</span>
+            <h3 class="process-step-title">Diseñamos</h3>
+            <p class="process-step-desc">Definimos pantallas simples antes de empezar.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-node" aria-hidden="true"></span>
+            <span class="process-step-num num">03</span>
+            <h3 class="process-step-title">Lanzamos</h3>
+            <p class="process-step-desc">Dejamos el sistema listo con tus datos.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-node" aria-hidden="true"></span>
+            <span class="process-step-num num">04</span>
+            <h3 class="process-step-title">Te acompañamos</h3>
+            <p class="process-step-desc">Soporte directo y mejoras cada mes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Señales de confianza honestas -->
+    <section class="trust-band" aria-label="Compromisos de Weaver">
+      <div class="wrap">
+        <ul class="trust-list">
+          <li class="trust-item">
+            <span class="trust-mark" aria-hidden="true"></span>
+            <span>Hecho en Guatemala</span>
+          </li>
+          <li class="trust-item">
+            <span class="trust-mark" aria-hidden="true"></span>
+            <span>Atención directa por WhatsApp</span>
+          </li>
+          <li class="trust-item">
+            <span class="trust-mark" aria-hidden="true"></span>
+            <span>Te acompañamos después del lanzamiento</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bloque final -->
+    <section class="closing-band" aria-labelledby="closing-title">
+      <div class="wrap closing-inner">
+        <h2 id="closing-title" class="closing-title">Empezá por conocer Hilo hoy mismo.</h2>
+        <p class="closing-lead">Nuestro software para rentas ya está listo para tu propiedad.</p>
+
+        <div class="closing-actions">
+          <a href="hilo/" class="btn btn-inverse btn-lg closing-cta">
+            <span>Conocer Hilo</span>
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <a
+            class="link-subtle link-subtle--on-dark"
+            href="https://wa.me/50243182227?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20a%20medida%20con%20Weaver"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ¿Necesitás algo a medida? Escribinos por WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="weaver-footer">
-    <div class="wrap weaver-footer-inner">
+  <!-- Footer sobrio -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <a href="#inicio" aria-label="Weaver, inicio">
-        <img src="assets/weaver/weaver-wordmark-negativo-grafito.svg" alt="Weaver" width="128" height="32">
+        <img src="assets/weaver/weaver-wordmark-negativo-grafito.svg" alt="Weaver" width="124" height="30">
       </a>
 
-      <div class="weaver-footer-links">
+      <div class="footer-links">
         <a href="hilo/">Hilo</a>
-        <a href="#manifiesto">Manifiesto</a>
         <a
-          href="https://wa.me/50243182227?text=Hola%20David%2C%20vi%20somosweaver.com%20y%20quiero%20contacto."
+          href="https://wa.me/50243182227?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20a%20medida%20con%20Weaver"
           target="_blank"
           rel="noopener noreferrer"
         >
           WhatsApp +502 4318-2227
         </a>
+        <a href="mailto:info@somosweaver.com">info@somosweaver.com</a>
+        <a href="https://instagram.com/somosweaver" target="_blank" rel="noopener noreferrer">Instagram @somosweaver</a>
       </div>
-
-      <p class="weaver-footer-meta">Weaver · Software e inteligencia de negocios · Ciudad de Guatemala.</p>
     </div>
   </footer>
 
   <script>
     (function () {
       "use strict";
-      var targets = document.querySelectorAll("[data-reveal], .hilo-preview-shot");
+      var targets = document.querySelectorAll("[data-reveal]");
       if (!targets.length) return;
 
       if (!("IntersectionObserver" in window)) {
@@ -282,7 +440,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
 
       targets.forEach(function (el) { observer.observe(el); });
     })();
